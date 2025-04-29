@@ -1,0 +1,71 @@
+
+\documentclass[9pt,a4paper,twocolumn]{report}
+
+
+% packages
+\usepackage[english]{babel}
+\usepackage{blindtext}
+\usepackage{titling}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+% setup
+\newcommand{\bibliostyle}{plain}
+\newcommand{\bibliofilename}{references}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,      
+	urlcolor=blue,
+	pdfpagemode=FullScreen,
+}
+
+\title{Comparison of input strategiestechniques for generating problem lists from anamnesis reports using large language models}
+
+\author{
+	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}
+	\and
+	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}
+	\and
+	\href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+}
+
+
+\begin{document}
+	
+	
+	
+	\twocolumn[
+	\begin{@twocolumnfalse}
+		\vspace*{-2em}
+		\begin{flushleft}
+			\doublespacing
+			\textbf{\huge \thetitle}
+			\newline
+			\theauthor
+		\end{flushleft}
+		\vspace{1.5em}
+	\end{@twocolumnfalse}
+	]
+	
+	\singlespacing
+	
+	
+		
+	\section*{Objectives}
+		\blindtext
+		
+	\section*{Strategy}
+		\blindtext
+	
+	\section*{Anticipated Outcomes}
+		\blindtext
+	
+	\section*{Submission Format}
+		\blindtext
+	
+	\bibliographystyle{\bibliostyle}
+	\bibliography{\bibliofilename}
+	
+	
+\end{document}
