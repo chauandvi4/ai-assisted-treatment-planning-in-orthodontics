@@ -1,17 +1,31 @@
 
-\documentclass[9pt,a4paper,twocolumn]{report}
+\documentclass[11pt,a4paper,twocolumn]{report}
 
 
 % packages
 \usepackage[english]{babel}
 \usepackage{blindtext}
+\usepackage{graphicx}
 \usepackage{titling}
 \usepackage{hyperref}
 \usepackage{setspace}
+\usepackage{scrlayer-scrpage}
+
+\usepackage[a4paper,
+			bindingoffset=0.2in,
+			left=1.5cm,
+			right=1cm,
+			top=4cm,
+]{geometry}
 
 % setup
+\newcommand{\topic}{Comparison of input techniques for generating problem lists from anamnesis reports using large language models}
 \newcommand{\bibliostyle}{plain}
 \newcommand{\bibliofilename}{references}
+
+
+\ihead{Software Engineering Master, Deep Learning}
+\ohead{\includegraphics[height=2cm]{hhn_logo.jpg}}
 
 \hypersetup{
 	colorlinks=true,
@@ -20,9 +34,10 @@
 	pdfpagemode=FullScreen,
 }
 
-\title{Comparison of input strategiestechniques for generating problem lists from anamnesis reports using large language models}
+\title{\topic}
 
 \author{
+	Group:
 	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}
 	\and
 	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}
@@ -33,13 +48,15 @@
 
 \begin{document}
 	
+	\pagenumbering{gobble}
 	
 	
 	\twocolumn[
 	\begin{@twocolumnfalse}
-		\vspace*{-2em}
 		\begin{flushleft}
 			\doublespacing
+			{\large Project proposal}
+			\newline
 			\textbf{\huge \thetitle}
 			\newline
 			\theauthor
@@ -57,6 +74,8 @@
 		
 	\section*{Strategy}
 		\blindtext
+	\subsection*{Comparing}
+		\blindtext
 	
 	\section*{Anticipated Outcomes}
 		\blindtext
@@ -64,6 +83,8 @@
 	\section*{Submission Format}
 		\blindtext
 	
+	\renewcommand{\chapter}[2]{}
+	\section*{References}
 	\bibliographystyle{\bibliostyle}
 	\bibliography{\bibliofilename}
 	
