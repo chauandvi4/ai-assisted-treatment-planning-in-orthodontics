@@ -13,6 +13,7 @@ hhn_logo.jpg
 *.cb
 *.cb2
 .*.lb
+*.bib.tmp
 
 ## Intermediate documents:
 *.dvi
