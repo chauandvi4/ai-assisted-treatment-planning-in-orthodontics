@@ -18,7 +18,7 @@
 ]{geometry}
 
 % setup
-\newcommand{\topic}{Comparison of input techniques for generating problem lists from anamnesis reports using Large Language Models}
+\newcommand{\topic}{Comparison of prompt engineering techniques for generating problem lists from anamnesis reports using Large Language Models}
 \newcommand{\bibliostyle}{plain}
 \newcommand{\bibliofilename}{references}
 
@@ -48,9 +48,6 @@
 
 \begin{document}
 	
-	\pagenumbering{gobble}
-	
-	
 	\twocolumn[
 	\begin{@twocolumnfalse}
 		\begin{flushleft}
@@ -72,7 +69,7 @@
 	\section*{Objective}
 		The objective of this project is to identify the most fitting prompts, input parameters and Large Language Models (LLMs) for generating a problem list based on an anamnesis report, with the aim of ensuring that the generated problem list is mostly semantically equivalent to one created by a medical professional. While the problem lists will primarily be generated in German, other languages like Vietnamese will also be considered for the purpose of comparison.
 		
-		The project is exclusively concerned with enhancing the outputs of LLMs through input parameters and prompt engineering \cite{LemuelNon2024} methods, such as in-context learning \cite{Shah2025} or re\-trie\-val-aug\-men\-ted generation rather than fine-tuning the LLMs. A further limitation is presented by the fact that evaluation of LLMs is only possible in instances where they are either freely available or provided by the Hochschule Heilbronn.
+		The project is exclusively concerned with enhancing the outputs of LLMs through input parameters and prompt engineering \cite{LemuelNon2024} methods, such as in-context learning \cite{Shah2025} or re\-trie\-val-aug\-men\-ted generation (RAG) \cite{Merritt2025} rather than fine-tuning the LLMs. A further limitation is presented by the fact that evaluation of LLMs is only possible in instances where they are either freely available or provided by the Hochschule Heilbronn.
 		
 	\section*{Strategy}
 	
