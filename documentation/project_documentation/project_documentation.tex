@@ -1,0 +1,151 @@
+%
+%  Thesis template for Heilbronn University of Applied Sciences
+%
+%  Created by Prof. Dr. Detlef Stern on 2010-08-14.
+%  Updated by Valentin Weber on 2020-10-05.
+%  Copyright (c) 2020 . All rights reserved.
+%
+\documentclass[12pt,toc=bib,toc=listof]{scrreprt}
+\usepackage[english]{babel} 
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{booktabs}
+
+
+\usepackage{hyperref}
+\hypersetup{
+	,colorlinks=true
+	,linkcolor=black
+	,citecolor=blue
+	,filecolor=blue
+	,urlcolor=blue
+}
+
+% Subject related values (need updating)
+\newcommand{\hhnsubject}{SEM, Deep Learning}
+\newcommand{\hhnsubjectnum}{172371}
+\newcommand{\hhnlecturer}{Ruben Nuredini, Ph.D}
+% Student related values (need to be updated)
+\newcommand{\reprttopic}{AI-Assisted Treatment Planning in Orthodontics}
+\newcommand{\bibliostyle}{plain}
+\newcommand{\bibliofilename}{references}
+
+\usepackage{ifpdf}
+\ifpdf
+\usepackage[pdftex]{graphicx}
+\else
+\usepackage{graphicx}
+\fi
+
+\usepackage[headsepline]{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\clearscrheadfoot
+\ihead{\hhnsubject: \reprttopic}
+\ohead{\pagemark}
+\renewcommand*{\chapterpagestyle}{scrheadings}
+\renewcommand*{\chapterheadstartvskip}{}
+
+% title page definition (begin)
+\titlehead{\flushright\includegraphics{graphics/hhn_en.png}}
+\subject{{\hhnsubject{} (\hhnsubjectnum{})}}
+\title{\reprttopic}
+\author{
+	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
+	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
+	\href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+}
+%% Never set date to a specific value
+\publishers{Submitted to \hhnlecturer}
+% title page definition (end)
+
+\begin{document}
+	\pagenumbering{arabic}
+	\selectlanguage{english}
+	\maketitle
+	\newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
+	\tableofcontents
+	\addchap{List of Abbreviations} % (fold)
+	\label{sec:listofabbrv}
+	
+	\begin{description}
+		\item[LLMs:] Large Language Models 
+	\end{description}
+	% chapter listofabbrv (end)
+
+	\listoffigures
+	\listoftables
+
+	\onehalfspacing
+	
+	
+	\chapter{Introduction} 
+	\label{sec:introduction}
+	
+	\section{Motivation} 
+	\label{sec:motivation}
+	
+	In orthodontics, treatment planning involves identifying and prioritizing patient problems based on anamnesis. In real life, this process is usually done by hand to create structured problem lists, which serve as the foundation for treatment decisions. This manual methods can be time-consuming and repetitive for clinicians and students. As the number of patients` increases, the need for efficient and accurate documentation becomes more important. One possible solution is to use Large Language Models (LLMs) to automate the generation of these problem lists, which can greatly increase the efficiency of the process.
+	
+	
+	\section{Objective} 
+	\label{sec:objective}
+	
+	The objective of this project is to identify the most fitting prompts, input parameters and LLMs for generating such problem list based on an anamnesis report, ensuring  the results are semantically equivalent to those created by a medical professionals. While the main language of the generated outputs will be German, other languages like Vietnamese will also b`e considered for the purpose of comparison. 
+	
+	The project is exclusively concerned with enhancing the outputs of LLMs through input parameters and prompt engineering \cite{LemuelNon2024} methods, such as in-context learning \cite{Shah2025} or retrieval augmented generation (RAG) \cite{Merritt2025} rather than fine-tuning the LLMs. 
+		
+	Due to practical constraints, we will only evaluate models that are either openly available or provided by Hochschule Heilbronn.
+
+	
+	
+	\chapter{Methods} 
+	\label{sec:methods}
+	
+	
+	\section{LLMs selections}
+	
+	To compare performance across different models, we selected the  latest version of all available  LLMs provided by Hochschule Heilbronn. The goal of our selections is to cover as much LLMs as possible  and evaluate its up-to-date performance.
+	
+	Here are the models we selected: 
+	
+\begin{table}[h!]
+	\centering
+	\begin{tabular}{l p{10cm}}
+		\toprule
+		\textbf{Model} & \textbf{Reason for Selection} \\
+		\midrule
+		LLaMA 3.1 (latest) & Used as a reference model to compared with the fine-tuned models. \\
+		Deepseek v2 (latest) & A open-source model with solid performance in general understanding and multilingual capabilities. \\
+		Mistral (latest) & Particularly known for strong results with smaller models. \\
+		OpenChat (latest) & Strong instruction-following abilities and general performance. \\
+		Gemma 2 (27B) & Effective at producing more detailed and informed outputs due to its size. \\
+		Phi 3.5 (latest) & A lightweight model that performs well even with limited computational resources. \\
+		Qwen 2.5 (7B) & A multilingual model that may be good at handling languages like Vietnamese. \\
+		\bottomrule
+	\end{tabular}
+	\caption{Selected LLMs and reasons for inclusion in the evaluation.}
+	\label{tab:model_selection}
+\end{table}
+	
+	\section{Prompt framework}
+	\label{sec:prompt_framework}
+	To evaluate how well each LLM performs, we used a tool called Promptfoo \cite{Promptfoo2025}. This framework allows us to define test cases and run them across different models and prompts. More specifically, it can automate the process of switching between models to compare their performance on the same task, streamline the prompting process identify which technique can lead to the most accurate and relevant results. 
+	
+	\chapter{Result}
+	\label{sec:result}
+	
+	\chapter{Discussion}
+	\label{sec:discussion}
+	
+	% chapter conclusion (end)
+	
+	\def\bibname{References}
+	\label{sec:references}
+	\cleardoublepage
+	\bibliographystyle{\bibliostyle}
+	\bibliography{\bibliofilename}
+
+\end{document}
