@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+# Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
+
+description: "My eval"
+
+prompts:
+  - "Tell me a joke about {{topic}}"
+
+
+providers:
+  - id: 'file://provider.py'
+    label: 'HHN - llama3:latest'
+    config:
+      model: "llama3:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - deepseek-v2:latest'
+    config:
+      model: "deepseek-v2:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - mistral:latest'
+    config:
+      model: "mistral:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - openchat:latest'
+    config:
+      model: "openchat:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - phi3.5:latest'
+    config:
+      model: "phi3.5:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - qwen2.5:14b'
+    config:
+      model: "qwen2.5:14b"
+
+
+
+
+tests:
+  - vars:
+      topic: bananas
+  - vars:
+      topic: apples
+
+

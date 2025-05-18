@@ -1,3 +1,6 @@
+.venv
+.env
+*.log
 *.pdf
 hhn_logo.jpg
 ## Core latex/pdflatex auxiliary files:
