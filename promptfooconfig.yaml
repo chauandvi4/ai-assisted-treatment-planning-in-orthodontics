@@ -2,7 +2,7 @@
 
 # Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
 
-description: "My eval"
+description: "AI assisted treatment planning in orthodontics: Testing"
 
 prompts:
   - "Tell me a joke about {{topic}}"
@@ -34,13 +34,12 @@ providers:
     config:
       model: "qwen2.5:14b"
 
-
-
-
 tests:
   - vars:
       topic: bananas
   - vars:
       topic: apples
+
+
 
 
