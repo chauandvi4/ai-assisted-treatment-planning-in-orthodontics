@@ -1,10 +1,10 @@
 # Source: https://www.promptfoo.dev/docs/providers/python/
-from typing import List, Optional, Union, Dict, Any
+from typing import List, Optional, Union, Dict, Any, TypedDict
 
 from .token_usage import TokenUsage
 
 
-class ProviderResponse:
+class ProviderResponse(TypedDict):
     output: Optional[Union[str, Dict[str, Any]]]
     error: Optional[str]
     tokenUsage: Optional[TokenUsage]
