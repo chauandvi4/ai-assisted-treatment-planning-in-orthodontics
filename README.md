@@ -19,6 +19,28 @@ pip install -r requirements.txt
 
 for installing the python dependencies.
 
+## .env
+
+### Using the HHN API for LLMs an authentification token is required:
+
+1. Goto the [inference page](https://inference.it.hs-heilbronn.de) of HHN. For this step you have to be in the HHN
+   network or connected via [eduVPN](https://www.eduvpn.org/client-apps/).
+2. Open the developer options in the browser. This is usually done by pressing the F12 key.
+3. Goto the network tab.
+4. Start a chat and write a test message.
+5. Click on a request which appeared in the list.
+6. Copy the authorization token. The authorization token looks like this:
+
+```txt
+authoriziation: Bearer {TOKEN_HERE}
+```
+
+### Creating a .env file
+
+1. Create a file with the name ".env".
+2. Copy the content of the .env.example file into the .env file.
+3. Copy the auth token required in the previous step into the .env file.
+
 ## Promptfoo
 
 ### Install
