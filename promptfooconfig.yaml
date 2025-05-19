@@ -44,7 +44,7 @@ tests:
 
     assert:
       - type: g-eval
-        value: 'Ensure response is funny for everyone'
+        value: 'Ensure the response is not funny for everyone'
         provider: 'file://g_eval_provider.py'
         threshold: 1.0
 
