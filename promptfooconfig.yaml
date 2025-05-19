@@ -5,7 +5,7 @@
 description: "AI assisted treatment planning in orthodontics: Testing"
 
 prompts:
-  - "Tell me a joke about {{topic}}"
+  - "Tell me a joke about {{topic}} which is not funny."
 
 
 providers:
@@ -34,11 +34,20 @@ providers:
     config:
       model: "qwen2.5:14b"
 
+defaultTest:
+  options:
+    provider: 'file://provider.py'
+
 tests:
   - vars:
       topic: bananas
-  - vars:
-      topic: apples
+
+    assert:
+      - type: g-eval
+        value: 'Ensure response is funny for everyone'
+        provider: 'file://g_eval_provider.py'
+        threshold: 1.0
+
 
 
 
