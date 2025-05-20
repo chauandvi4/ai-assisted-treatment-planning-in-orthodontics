@@ -1,3 +1,5 @@
+.DS_Store
+~$*.docx
 .venv
 .env
 *.log
