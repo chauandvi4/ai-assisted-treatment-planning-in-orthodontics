@@ -5,7 +5,7 @@
 description: "AI assisted treatment planning in orthodontics: Testing"
 
 prompts:
-  - "Tell me a joke about {{topic}} which is not funny."
+  - "Tell me a joke about {{topic}} which is funny."
 
 
 providers:
