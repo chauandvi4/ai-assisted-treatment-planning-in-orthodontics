@@ -5,8 +5,7 @@
 description: "AI assisted treatment planning in orthodontics: Testing"
 
 prompts:
-  - "Tell me a joke about {{topic}} which is funny."
-
+  - file://prompts/fewShotPrompting.js
 
 providers:
   - id: 'file://provider.py'
@@ -39,16 +38,12 @@ defaultTest:
     provider: 'file://provider.py'
 
 tests:
-  - vars:
-      topic: bananas
-
+  - vars: #TODO: Replace with real data
+      examples:  file://mockData/mockExampleData.json
+      actualInput: "Patient hat eine tief liegende Zunge, einen offenen Biss und eine vergrößerte Frontzahnstufe." 
+      expectedOutput: "- Tief liegende Zunge\n- Offener Biss\n- Vergrößerte Frontzahnstufe"
     assert:
       - type: g-eval
-        value: 'Ensure the response is not funny for everyone'
+        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
         provider: 'file://g_eval_provider.py'
-        threshold: 1.0
-
-
-
-
-
+        threshold: 0.8
