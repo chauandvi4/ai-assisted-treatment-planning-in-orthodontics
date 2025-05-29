@@ -13,24 +13,22 @@ providers:
     label: 'HHN - llama3:latest'
     config:
       model: "llama3:latest"
-      temperature: 0.5
+      temperature: 1 # 1 = default
+
   - id: 'file://provider.py'
     label: 'HHN - deepseek-v2:latest'
     config:
       model: "deepseek-v2:latest"
-      temperature: 0.5
 
   - id: 'file://provider.py'
     label: 'HHN - mistral:latest'
     config:
       model: "mistral:latest"
-      temperature: 0.5
 
   - id: 'file://provider.py'
     label: 'HHN - openchat:latest'
     config:
       model: "openchat:latest"
-      temperature: 0.5
 
   - id: 'file://provider.py'
     label: 'HHN - phi3.5:latest'
