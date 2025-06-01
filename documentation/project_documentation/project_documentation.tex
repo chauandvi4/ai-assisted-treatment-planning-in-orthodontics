@@ -6,7 +6,7 @@
 %  Copyright (c) 2020 . All rights reserved.
 %
 \documentclass[12pt,toc=bib,toc=listof]{scrreprt}
-\usepackage[english]{babel} 
+\usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -18,11 +18,11 @@
 
 \usepackage{hyperref}
 \hypersetup{
-	,colorlinks=true
-	,linkcolor=black
-	,citecolor=blue
-	,filecolor=blue
-	,urlcolor=blue
+    ,colorlinks=true
+    ,linkcolor=black
+    ,citecolor=blue
+    ,filecolor=blue
+    ,urlcolor=blue
 }
 
 % Subject related values (need updating)
@@ -39,6 +39,8 @@
 
 
 \usepackage[headsepline]{scrlayer-scrpage}
+\usepackage{blindtext}
+\usepackage{blindtext}
 \pagestyle{scrheadings}
 \clearscrheadfoot
 \ihead{\hhnsubject: \reprttopic}
@@ -51,50 +53,50 @@
 \subject{{\hhnsubject{} (\hhnsubjectnum{})}}
 \title{\reprttopic}
 \author{
-	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
-	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
-	\href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+    \href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
+    \href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
+    \href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
 }
 %% Never set date to a specific value
 \publishers{Submitted to \hhnlecturer}
 % title page definition (end)
 
 \begin{document}
-	\pagenumbering{arabic}
-	\selectlanguage{english}
-	\maketitle
-	\newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
-	\tableofcontents
-	\addchap{List of Abbreviations} % (fold)
-	\label{sec:listofabbrv}
-	
-	\begin{description}
-		\item[LLMs:] Large Language Models 
-	\end{description}
-	% chapter listofabbrv (end)
-	
-	% Deactivated for now
-	%\listoffigures 
-	%\listoftables
+    \pagenumbering{arabic}
+    \selectlanguage{english}
+    \maketitle
+    \newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
+    \tableofcontents
+    \addchap{List of Abbreviations} % (fold)
+    \label{sec:listofabbrv}
 
-	\onehalfspacing
-	
-	
-	
-	\input{./chapters/introduction/introduction}
-	
-	\input{./chapters/methods/methods}
-	
-	\input{./chapters/results/results}
-	
-	\input{./chapters/discussion/discussion}
-	
-	% chapter conclusion (end)
-	
-	\def\bibname{References}
-	\label{sec:references}
-	\cleardoublepage
-	\bibliographystyle{\bibliostyle}
-	\bibliography{\bibliofilename}
+    \begin{description}
+        \item[LLMs:] Large Language Models
+    \end{description}
+    % chapter listofabbrv (end)
+
+    % Deactivated for now
+    %\listoffigures
+    %\listoftables
+
+    \onehalfspacing
+
+
+
+    \input{./chapters/introduction/introduction}
+
+    \input{./chapters/methods/methods}
+
+    \input{./chapters/results/results}
+
+    \input{./chapters/discussion/discussion}
+
+    % chapter conclusion (end)
+
+    \def\bibname{References}
+    \label{sec:references}
+    \cleardoublepage
+    \bibliographystyle{\bibliostyle}
+    \bibliography{\bibliofilename}
 
 \end{document}

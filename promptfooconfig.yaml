@@ -13,31 +13,30 @@ providers:
     label: 'HHN - llama3:latest'
     config:
       model: "llama3:latest"
-      temperature: 1 # 1 = default
-
-  - id: 'file://provider.py'
-    label: 'HHN - deepseek-v2:latest'
-    config:
-      model: "deepseek-v2:latest"
-
-  - id: 'file://provider.py'
-    label: 'HHN - mistral:latest'
-    config:
-      model: "mistral:latest"
-
-  - id: 'file://provider.py'
-    label: 'HHN - openchat:latest'
-    config:
-      model: "openchat:latest"
-
-  - id: 'file://provider.py'
-    label: 'HHN - phi3.5:latest'
-    config:
-      model: "phi3.5:latest"
-  - id: 'file://provider.py'
-    label: 'HHN - qwen2.5:14b'
-    config:
-      model: "qwen2.5:14b"
+#
+#  - id: 'file://provider.py'
+#    label: 'HHN - deepseek-v2:latest'
+#    config:
+#      model: "deepseek-v2:latest"
+#
+#  - id: 'file://provider.py'
+#    label: 'HHN - mistral:latest'
+#    config:
+#      model: "mistral:latest"
+#
+#  - id: 'file://provider.py'
+#    label: 'HHN - openchat:latest'
+#    config:
+#      model: "openchat:latest"
+#
+#  - id: 'file://provider.py'
+#    label: 'HHN - phi3.5:latest'
+#    config:
+#      model: "phi3.5:latest"
+#  - id: 'file://provider.py'
+#    label: 'HHN - qwen2.5:14b'
+#    config:
+#      model: "qwen2.5:14b"
 
 defaultTest:
   options:
@@ -46,10 +45,20 @@ defaultTest:
 tests:
   - vars: #TODO: Replace with real data
       examples: file://mockData/mockExampleData.json
-      actualInput: "Patient hat eine tief liegende Zunge, einen offenen Biss und eine vergrößerte Frontzahnstufe."
-      expectedOutput: "- Tief liegende Zunge\n- Offener Biss\n- Vergrößerte Frontzahnstufe"
+      actualInput: file://bs.md
+      expectedOutput: file://bs_out.txt
     assert:
       - type: g-eval
-        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
+        value:
+          - 'Es ist gut für Menschen lesbar.'
+          - 'Es ist in einem fachlichen Ton verfasst.'
+
         provider: 'file://g_eval_provider.py'
         threshold: 0.8
+#      - type: python
+#        value: file://test.py:ling_similarity_post
+#        config:
+#          groundTruth: file://bs_out.txt
+
+
+
