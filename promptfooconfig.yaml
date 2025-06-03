@@ -7,6 +7,10 @@ description: "AI assisted treatment planning in orthodontics: Testing"
 prompts:
   - file://prompts/fewShotPrompting.js
   - file://prompts/instructionTunningPrompting.js
+  - file://prompts/rolePrompting.js
+  - file://prompts/roleInstructionPrompting.js
+
+
 
 providers:
   - id: 'file://provider.py'
@@ -39,10 +43,10 @@ defaultTest:
     provider: 'file://provider.py'
 
 tests:
-  - vars: #TODO: Replace with real data
-      examples:  file://mockData/mockExampleData.json
-      actualInput: "Patient hat eine tief liegende Zunge, einen offenen Biss und eine vergrößerte Frontzahnstufe." 
-      expectedOutput: "- Tief liegende Zunge\n- Offener Biss\n- Vergrößerte Frontzahnstufe"
+  - vars: 
+      examples:  file://data/extractData.js
+      actualInput: "Patient hat eine tief liegende Zunge, einen offenen Biss und eine vergrößerte Frontzahnstufe." #TODO: Replace with real test data
+      expectedOutput: "- Tief liegende Zunge\n- Offener Biss\n- Vergrößerte Frontzahnstufe" #TODO: Replace with rea test data
     assert:
       - type: g-eval
         value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
