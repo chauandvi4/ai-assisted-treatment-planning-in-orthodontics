@@ -17,7 +17,7 @@ function readFileContent(dir, filename) {
   return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : null;
 }
 
-export default function (varName, prompt, otherVars) {
+export default function (varName) {
   if (varName !== 'examples') {
     return { output: null };
   }
