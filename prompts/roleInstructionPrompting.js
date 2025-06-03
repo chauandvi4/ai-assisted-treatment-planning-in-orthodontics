@@ -25,7 +25,7 @@ export default async function ({vars}) {
         promptString += `Problemliste: ${example.output}\n\n`;
     });
 
-    promptString += `Erstelle jetzt die Problemliste für diese Anamnese:\nAnamnese: ${actualInput}\nProblemliste:`;
+    promptString += `Erstelle jetzt die Problemliste für diese Anamnese: ${actualInput}\nProblemliste:`;
 
     return promptString;
 }

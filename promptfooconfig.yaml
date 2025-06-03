@@ -10,8 +10,6 @@ prompts:
   - file://prompts/rolePrompting.js
   - file://prompts/roleInstructionPrompting.js
 
-
-
 providers:
   - id: 'file://provider.py'
     label: 'HHN - llama3:latest'
@@ -45,10 +43,10 @@ defaultTest:
 tests:
   - vars: 
       examples:  file://data/extractData.js
-      actualInput: "Patient hat eine tief liegende Zunge, einen offenen Biss und eine vergrößerte Frontzahnstufe." #TODO: Replace with real test data
-      expectedOutput: "- Tief liegende Zunge\n- Offener Biss\n- Vergrößerte Frontzahnstufe" #TODO: Replace with rea test data
+      actualInput: file://test_data/actualInput/Patientenvorstellung_SP.md
+      expectedOutput: file://test_data/expectedOutput/Patientenvorstellung_SP.md
     assert:
       - type: g-eval
-        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
+        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt. Das Ausgabeformat spielt keine Rolle (z.B. JSON oder Markdown).'
         provider: 'file://g_eval_provider.py'
         threshold: 0.8
