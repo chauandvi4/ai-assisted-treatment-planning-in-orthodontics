@@ -17,8 +17,13 @@ ground_truth_embeddings_cache: dict = dict()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global model, device, ground_truth_embeddings_cache
-    with open("ground_truth_embeddings.pickle", "rb") as f:
-        ground_truth_embeddings_cache = pickle.load(f)
+
+    try:
+        with open("ground_truth_embeddings.pickle", "rb") as f:
+            ground_truth_embeddings_cache = pickle.load(f)
+    except FileNotFoundError:
+        ground_truth_embeddings_cache = dict()
+        logger.info("No cache for embeddings found.")
 
     if torch.cuda.is_available():
         dev = "cuda:0"
@@ -30,7 +35,7 @@ async def lifespan(app: FastAPI):
     logger.info(f"Using device: {device}")
 
     logger.info("Loading SentenceTransformer-Model ...")
-    model = SentenceTransformer("Linq-AI-Research/Linq-Embed-Mistral").to(device)
+    model = SentenceTransformer("jinaai/jina-embeddings-v3", trust_remote_code=True).to(device)
     logger.info("Model loaded.")
     yield
 
@@ -69,15 +74,20 @@ async def compute_similarity(req: SimilarityRequest):
         except Exception as e:
             return {"error": f"Failed to read file: {str(e)}"}
 
-    logger.info(f"Comparing:\n{output=}\nwith\n{ground_truth=}")
+    logger.info(f"Comparing:\t{output[:10]}... with {ground_truth[:10]}...")
 
-    output_embeddings = model.encode(output)
+    output_embeddings = model.encode(output, task="text-matching")
 
     if ground_truth not in ground_truth_embeddings_cache:
+        logger.info("Ground truth not found in cache.")
+        logger.info("Adding embeddings to cache.")
         ground_truth_embeddings_cache[ground_truth] = model.encode(ground_truth)
+
         with open("ground_truth_embeddings.pickle", "wb") as f:
             pickle.dump(ground_truth_embeddings_cache, f)
             logger.info("Cache updated. (new ground truth embeddings)")
+    else:
+        logger.info("Ground truth found in cache.")
 
     ground_truth_embeddings = ground_truth_embeddings_cache[ground_truth]
 

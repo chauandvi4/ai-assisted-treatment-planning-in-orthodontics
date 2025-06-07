@@ -10,7 +10,7 @@ from provider import request_provider_response
 @logger.catch
 def call_api(prompt: str, options: Dict[str, Any], context: Dict[str, Any]) -> ProviderResponse:
     config = options.get('config', {})
-    config["model"] = "deepseek-v2:latest"
+    config["model"] = "llama3:latest"
 
     result = request_provider_response(prompt, config)
 
