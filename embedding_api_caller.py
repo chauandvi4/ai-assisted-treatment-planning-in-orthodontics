@@ -3,7 +3,7 @@ from typing import Union, Dict, Any
 import requests
 
 
-def jina_similarity_post(output: str, context) -> Union[bool, float, Dict[str, Any]]:
+def similarity_call(output: str, context) -> Union[bool, float, Dict[str, Any]]:
     config = context.get('config', {})
 
     response = requests.post(
@@ -14,4 +14,4 @@ def jina_similarity_post(output: str, context) -> Union[bool, float, Dict[str, A
         }
     )
 
-    return response.json()["passed"]
+    return response.json()["similarity"]

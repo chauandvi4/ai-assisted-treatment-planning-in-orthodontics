@@ -51,6 +51,7 @@ tests:
         threshold: 0.8
 
       - type: python
-        value: file://embedding_api_caller.py:ling_similarity_post
+        value: file://embedding_api_caller.py:similarity_call
         config:
           groundTruth: file://bs_out.txt
+        threshold: 0.6
