@@ -58,7 +58,7 @@ huggingface-cli download jinaai/jina-embeddings-v3
 ### Start local embedding API
 
 ```bash
-python -m uvicorn embedding_api_local:app 
+python -m uvicorn local_embedding_server:app 
 ```
 
 ### Trouble shoot
@@ -108,7 +108,7 @@ promptfoo view
 Before eval start local Embedding-API:
 
 ```bash
-python -m uvicorn embedding_api_local:app 
+python -m uvicorn local_embedding_server:app 
 ```
 
 Start evaluation process:
