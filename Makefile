@@ -1,7 +1,8 @@
-clean-eval: promptfooconfig.yaml
-	@echo 1. step: Clearing promptfoo cache
+clean-eval: promptfooconfig.yaml .env
 	-@promptfoo cache clear
-	@echo 2. step: Running tests...
 	-@promptfoo eval -j 9 --repeat 3
-	@echo Tests done.
-	@echo Test results can be viewed at: http://localhost:15500
+
+
+clean-eval-test: promptfooconfig.yaml .env
+	-@promptfoo cache clear
+	-@promptfoo eval -j 9
