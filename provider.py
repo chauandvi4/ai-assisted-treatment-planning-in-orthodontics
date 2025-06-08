@@ -5,38 +5,44 @@ from typing import Dict, Any
 
 import requests
 from dotenv import load_dotenv
+from loguru import logger
 
 from llm_types import CompletionResponse, Message, ProviderResponse, RequestPayload, TokenUsage
+from logger_service import init_logger
+
+init_logger()
 
 
+@logger.catch
 def call_api(prompt: str, options: Dict[str, Any], context: Dict[str, Any]) -> ProviderResponse:
     config = options.get('config', {})
 
     if config is {}:
         raise Exception('Config must be provided')
 
-    llm_model = config.get('model', "")
-
-    if llm_model == "":
+    model = config.get('model', "")
+    if model == "":
         raise Exception('Model must be provided')
 
-    result = request_provider_response(prompt, llm_model, config)
+    result = request_provider_response(prompt, config)
 
     return result
 
 
-def request_provider_response(prompt: str, llm_model: str, config: Dict[str, str]) -> ProviderResponse:
+def request_provider_response(prompt: str, config: Dict[str, str]) -> ProviderResponse:
+    load_dotenv()
     url = config.get('url', "https://inference.it.hs-heilbronn.de/api/chat/completions")
 
-    new_payload = RequestPayload(model=llm_model, messages=[Message(role="user", content=prompt)])
+    new_payload = RequestPayload(messages=[Message(role="user", content=prompt)], **config)
 
-    load_dotenv()
     headers = {
         "Authorization": f"Bearer {os.getenv('HHN_API_KEY')}"
     }
     response = requests.post(url=url,
                              data=new_payload.model_dump_json(),
                              headers=headers)
+
+    logger.info(f"Request: {new_payload.model_dump_json()}\tGot: {response.json()}")
 
     try:
         response.json()
