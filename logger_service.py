@@ -1,4 +1,5 @@
 import os
+import sys
 
 from loguru import logger
 
@@ -13,6 +14,7 @@ def _init_logger_dir() -> None:
 def init_logger() -> None:
     _init_logger_dir()
     logger.remove()
-    logger.add(log_dir_path + "/requests.log",
-               format="<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level}</level> | <level>{message}</level>",
-               rotation="1 MB")
+    logger.add(
+        sink=sys.stdout,  # You need to import sys or specify a file
+        format="<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level}</level> | <level>{message}</level>"
+    )
