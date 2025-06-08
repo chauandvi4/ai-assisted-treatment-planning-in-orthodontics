@@ -7,6 +7,9 @@ description: "AI assisted treatment planning in orthodontics: Testing"
 prompts:
   - file://prompts/fewShotPrompting.js
   - file://prompts/instructionTunningPrompting.js
+  - file://prompts/rolePrompting.js
+  - file://prompts/roleInstructionPrompting.js
+
 
 providers:
   - id: 'file://provider.py'
@@ -21,14 +24,14 @@ providers:
     label: 'HHN - mistral:latest'
     config:
       model: "mistral:latest"
-  - id: 'file://provider.py'
-    label: 'HHN - openchat:latest'
-    config:
-      model: "openchat:latest"
-  - id: 'file://provider.py'
-    label: 'HHN - phi3.5:latest'
-    config:
-      model: "phi3.5:latest"
+  #  - id: 'file://provider.py'
+  #    label: 'HHN - openchat:latest'
+  #    config:
+  #      model: "openchat:latest"
+  #  - id: 'file://provider.py'
+  #    label: 'HHN - phi3.5:latest'
+  #    config:
+  #      model: "phi3.5:latest"
   - id: 'file://provider.py'
     label: 'HHN - qwen2.5:14b'
     config:
@@ -39,12 +42,20 @@ defaultTest:
     provider: 'file://provider.py'
 
 tests:
-   - vars:
-      examples:  file://data/extractData.js
+  - vars:
+      examples: file://data/extractData.js
       actualInput: file://test_data/actualInput/Patientenvorstellung_SP.md
       expectedOutput: file://test_data/expectedOutput/Patientenvorstellung_SP.md
+
     assert:
       - type: g-eval
-        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt. Das Ausgabeformat spielt keine Rolle (z.B. JSON oder Markdown).'
+        value: 'Check if the response maintains a professional tone'
+
         provider: 'file://g_eval_provider.py'
         threshold: 0.8
+
+      - type: python
+        value: file://embedding_api_caller.py:similarity_call
+        config:
+          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
+        threshold: 0.6
