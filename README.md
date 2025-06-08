@@ -55,6 +55,12 @@ pip install -U "huggingface_hub[cli]"
 huggingface-cli download jinaai/jina-embeddings-v3
 ```
 
+### Start local embedding API
+
+```bash
+python -m uvicorn embedding_api_local:app 
+```
+
 ### Trouble shoot
 
 If you downloaded the model with the command above and get errors that a python file is missing (like rotary.py) it is
@@ -97,6 +103,12 @@ Start WebUI:
 
 ```bash
 promptfoo view
+```
+
+Before eval start local Embedding-API:
+
+```bash
+python -m uvicorn embedding_api_local:app 
 ```
 
 Start evaluation process:
