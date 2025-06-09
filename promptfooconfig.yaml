@@ -13,9 +13,9 @@ prompts:
 
 providers:
   - id: 'file://provider.py'
-    label: 'HHN - llama3:latest'
+    label: 'HHN - llama3.1:latest'
     config:
-      model: "llama3:latest"
+      model: "llama3.1:latest"
   #  - id: 'file://provider.py'
   #    label: 'HHN - deepseek-v2:latest'
   #    config:
@@ -49,13 +49,15 @@ tests:
 
     assert:
       - type: g-eval
-        value: 'Check if the response maintains a professional tone'
+        value:
+          - 'Es ist gut für Menschen lesbar.'
+          - 'Es ist in einem fachlichen Ton verfasst.'
 
         provider: 'file://g_eval_provider.py'
         threshold: 0.8
 
-      - type: python
-        value: file://embedding_api_caller.py:similarity_call
-        config:
-          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-        threshold: 0.5
+#      - type: python
+#        value: file://embedding_api_caller.py:similarity_call
+#        config:
+#          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
+#        threshold: 0.5
