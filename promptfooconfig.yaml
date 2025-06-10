@@ -46,18 +46,18 @@ tests:
       examples: file://data/extractData.js
       actualInput: file://test_data/actualInput/Patientenvorstellung_SP.md
       expectedOutput: file://test_data/expectedOutput/Patientenvorstellung_SP.md
-
     assert:
       - type: g-eval
-        value:
-          - 'Es ist gut für Menschen lesbar.'
-          - 'Es ist in einem fachlichen Ton verfasst.'
-
+        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
         provider: 'file://g_eval_provider.py'
-        threshold: 0.8
+        threshold: 0.9
+      #      - type: context-recall
+      #        value: file://test_data/expectedOutput/Patientenvorstellung_SP.txt
+      #        provider: 'file://g_eval_provider.py'
+      #        threshold: 0.5
 
-#      - type: python
-#        value: file://embedding_api_caller.py:similarity_call
-#        config:
-#          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-#        threshold: 0.5
+      - type: python
+        value: file://embedding_api_caller.py:similarity_call
+        config:
+          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
+        threshold: 0.5
