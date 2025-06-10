@@ -6,7 +6,7 @@
 %  Copyright (c) 2020 . All rights reserved.
 %
 \documentclass[12pt,toc=bib,toc=listof]{scrreprt}
-\usepackage[english]{babel} 
+\usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -18,11 +18,11 @@
 
 \usepackage{hyperref}
 \hypersetup{
-	,colorlinks=true
-	,linkcolor=black
-	,citecolor=blue
-	,filecolor=blue
-	,urlcolor=blue
+    ,colorlinks=true
+    ,linkcolor=black
+    ,citecolor=blue
+    ,filecolor=blue
+    ,urlcolor=blue
 }
 
 % Subject related values (need updating)
@@ -39,6 +39,8 @@
 
 
 \usepackage[headsepline]{scrlayer-scrpage}
+\usepackage{blindtext}
+\usepackage{blindtext}
 \pagestyle{scrheadings}
 \clearscrheadfoot
 \ihead{\hhnsubject: \reprttopic}
@@ -51,155 +53,50 @@
 \subject{{\hhnsubject{} (\hhnsubjectnum{})}}
 \title{\reprttopic}
 \author{
-	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
-	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
-	\href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+    \href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
+    \href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
+    \href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
 }
 %% Never set date to a specific value
 \publishers{Submitted to \hhnlecturer}
 % title page definition (end)
 
 \begin{document}
-	\pagenumbering{arabic}
-	\selectlanguage{english}
-	\maketitle
-	\newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
-	\tableofcontents
-	\addchap{List of Abbreviations} % (fold)
-	\label{sec:listofabbrv}
-	
-	\begin{description}
-		\item[LLMs:] Large Language Models 
-	\end{description}
-	% chapter listofabbrv (end)
+    \pagenumbering{arabic}
+    \selectlanguage{english}
+    \maketitle
+    \newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
+    \tableofcontents
+    \addchap{List of Abbreviations} % (fold)
+    \label{sec:listofabbrv}
 
-	\listoffigures
-	\listoftables
+    \begin{description}
+        \item[LLMs:] Large Language Models
+    \end{description}
+    % chapter listofabbrv (end)
 
-	\onehalfspacing
-	
-	
-	\chapter{Introduction} 
-	\label{sec:introduction}
-	
-	\section{Motivation} 
-	\label{sec:motivation}
-	
-	In orthodontics, treatment planning involves identifying and prioritizing patient problems based on anamnesis. In real life, this process is usually done by hand to create structured problem lists, which serve as the foundation for treatment decisions. These manual methods can be time-consuming and repetitive for clinicians and students. As the number of patients` increases, the need for efficient and accurate documentation becomes more important. One possible solution is to use Large Language Models (LLMs) to automate the generation of these problem lists, which can greatly increase the efficiency of the process.
-	
-	
-	\section{Objective} 
-	\label{sec:objective}
-	
-	The objective of this project is to identify the most fitting prompts, input parameters and LLMs for generating such problem lists based on an anamnesis report, ensuring  the results are semantically equivalent to those created by a medical professional. While the main language of the generated outputs will be German, other languages like Vietnamese will also be considered for the purpose of comparison. 
-	
-	The project is exclusively concerned with enhancing the outputs of LLMs through input parameters and prompt engineering \cite{LemuelNon2024} methods, such as in-context learning \cite{Shah2025} or retrieval augmented generation (RAG) \cite{Merritt2025} rather than fine-tuning the LLMs. 
-		
-	Due to practical constraints, we will only evaluate models that are either openly available or provided by Hochschule Heilbronn.
+    % Deactivated for now
+    %\listoffigures
+    %\listoftables
 
-	
-	
-	\chapter{Methods} 
-	\label{sec:methods}
-	
-	
-	\section{LLMs selections}
-	
-	To compare performance across different models, we selected the  latest version of all available  LLMs provided by Hochschule Heilbronn. The goal of our selections is to cover as many LLMs as possible  and evaluate its up-to-date performance.
-	
-	Here are the models we selected: 
-	
-\begin{table}[h!]
-	\centering
-	\begin{tabular}{l p{12cm}}
-		\toprule
-		\textbf{Model} & \textbf{Reason for Selection} \\
-		\midrule
-		LLaMA 3.1 (latest) & Used as a reference model to compared with the fine-tuned models. \\
-		Deepseek v2 (latest) & A open-source model with solid performance in general understanding and multilingual capabilities. \\
-		Mistral (latest) & Particularly known for strong results with smaller models. \\
-		OpenChat (latest) & Strong instruction-following abilities and general performance. \\
-		Gemma 2 (27B) & Effective at producing more detailed and informed outputs due to its size. \\
-		Phi 3.5 (latest) & A lightweight model that performs well even with limited computational resources. \\
-		Qwen 2.5 (7B) & A multilingual model that may be good at handling languages like Vietnamese. \\
-		\bottomrule
-	\end{tabular}
-	\caption{Selected LLMs and reasons for inclusion in the evaluation.}
-	\label{tab:model_selection}
-\end{table}
-	
-	\section{Prompt framework}
-	\label{sec:prompt_framework}
-	To evaluate how well each LLM performs, we used a tool called Promptfoo \cite{Promptfoo2025}. This framework allows us to define test cases and run them across different models and prompts. More specifically, it can automate the process of switching between models to compare their performance on the same task, streamline the prompting process and identify which technique can lead to the most accurate and relevant results. 
-	
-	\section{Load data}
-	\label{sec:load_data}
-	
-	\section{Prompting techniques}
-	\label{sec:prompt_technique}
-	
-	\subsection{Few-shot prompting}
-		\label{sec:few_shot}
-	Few-shot prompting \cite{FewShot2024} is a technique that provides demonstrations in the prompt to steer the model to better performance. The demonstrations serve as conditioning for subsequent examples where we would like the model to generate a response.
-	
-	In this project, we will provide examples of input-output pairs (anamnesis - problem list) before giving the model a new patient case. Here is the few-shot prompting format that we used:
-	
-	
-	\begin{center}
-		\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
-			
-			\textit{Extrahiere eine strukturierte Problemliste (Diagnosen, Anomalien und klinisch relevante Befunde) aus der folgenden kieferorthopädischen Anamnese.} \\
-			\textbf{\textit{Beispiel 1:}} \\
-			\textit{Anamnese:} \\
-			\textit{Problemliste:}\\
-			\textbf{\textit{Beispiel 2}} \\
-			\textit{Anamnese:}\\
-			\textit{Problemliste:}\\
-			\textit{Erstelle jetzt die Problemliste für diese Anamnese:}
-		\end{tcolorbox}
-	\end{center}
-	
-	\subsection{Instruction tuning style prompts (structured prompt)}
-	\label{sec:instruction_tunning}
-	Instruction tunning style prompts \cite{MetaPrompt2024} is 
-	prompting technique that prioritizes the format and pattern of problems and solutions over specific content.
-	
-	Meta prompting and few-shot prompting have some differences. Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes. \cite{Zhang2023}
-	
-	\begin{center}
-		\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
-			
-			\textit{\textbf{Instruktion}:
-				\begin{itemize}
-					\item  Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.
-					\item Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.
-					\item  Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen. 
-					\item 	Medizinische/orthodontische Terminologie verwenden.
-					Nur die Rangliste ausgeben.
-				\end{itemize}
-			} 
-			\textbf{\textit{Beispiel 1:}} \\
-			\textit{Anamnese:} \\
-			\textit{Problemliste:}\\
-			\textbf{\textit{Beispiel 2}} \\
-			\textit{Anamnese:}\\
-			\textit{Problemliste:}\\
-			\textit{Erstelle jetzt die Problemliste für diese Anamnese:}
-		\end{tcolorbox}
-	\end{center}
-	
-	\chapter{Result}
-	\label{sec:result}
-	
-	\chapter{Discussion}
-	\label{sec:discussion}
-	
-	% chapter conclusion (end)
-	
-	\def\bibname{References}
-	\label{sec:references}
-	\cleardoublepage
-	\bibliographystyle{\bibliostyle}
-	\bibliography{\bibliofilename}
+    \onehalfspacing
+
+
+
+    \input{./chapters/introduction/introduction}
+
+    \input{./chapters/methods/methods}
+
+    \input{./chapters/results/results}
+
+    \input{./chapters/discussion/discussion}
+
+    % chapter conclusion (end)
+
+    \def\bibname{References}
+    \label{sec:references}
+    \cleardoublepage
+    \bibliographystyle{\bibliostyle}
+    \bibliography{\bibliofilename}
 
 \end{document}

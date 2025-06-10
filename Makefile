@@ -1,8 +1,6 @@
 clean-eval: promptfooconfig.yaml .env
 	-@promptfoo cache clear
-	-@promptfoo eval -j 9 --repeat 3
+	-@promptfoo eval -j 2 --repeat 1
 
-
-clean-eval-test: promptfooconfig.yaml .env
-	-@promptfoo cache clear
-	-@promptfoo eval -j 9
+update-promptfoo:
+	npm install -g promptfoo@latest
