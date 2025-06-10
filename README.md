@@ -41,6 +41,43 @@ authoriziation: Bearer {TOKEN_HERE}
 2. Copy the content of the .env.example file into the .env file.
 3. Copy the auth token required in the previous step into the .env file.
 
+## HuggingFace / Embedding Model
+
+### Install HuggingFace CLI
+
+```bash
+pip install -U "huggingface_hub[cli]"
+```
+
+### Downloading the model
+
+```bash
+huggingface-cli download jinaai/jina-embeddings-v3
+```
+
+### Start local embedding API
+
+```bash
+python -m uvicorn local_embedding_server:app 
+```
+
+### Trouble shoot
+
+If you downloaded the model with the command above and get errors that a python file is missing (like rotary.py) it is
+most likely that the CLI-tool did not download the complete repository from HuggingFace.
+
+To fix this:
+
+1. Find your local xlm-roberta-flash-implementation storage directory. On Windows OS its most likely somewhere in this
+   path:
+
+   ``
+   C:\Users\{{YOUR_USER}}\.cache\huggingface\modules\transformers_modules\jinaai\xlm-roberta-flash-implementation\{{HASH}}
+   ``
+
+2. Goto this [repository](https://huggingface.co/jinaai/xlm-roberta-flash-implementation/tree/main) and find the missing
+   python files and add them to directory manually.
+
 ## Promptfoo
 
 ### Install
@@ -66,6 +103,12 @@ Start WebUI:
 
 ```bash
 promptfoo view
+```
+
+Before eval start local Embedding-API:
+
+```bash
+python -m uvicorn local_embedding_server:app 
 ```
 
 Start evaluation process:
