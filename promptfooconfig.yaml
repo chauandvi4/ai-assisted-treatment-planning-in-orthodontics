@@ -13,7 +13,7 @@ prompts:
 
 providers:
   - id: 'file://provider.py'
-    label: 'HHN - llama3:latest'
+    label: 'HHN - llama3.1:latest'
     config:
       model: "llama3:latest"
   #  - id: 'file://provider.py'
