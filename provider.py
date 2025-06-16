@@ -1,5 +1,4 @@
 # Learn more about building a Python provider: https://promptfoo.dev/docs/providers/python/
-import json
 import os
 from typing import Dict, Any
 
@@ -43,16 +42,6 @@ def request_provider_response(prompt: str, config: Dict[str, str]) -> ProviderRe
                              headers=headers)
 
     logger.info(f"Request: {new_payload.model_dump_json()}\tGot: {response.json()}")
-
-    try:
-        response.json()
-        response.raise_for_status()
-    except json.decoder.JSONDecodeError:
-        raise Exception('Request failed: Are you connected to the HHN - Network?')
-    except requests.exceptions.HTTPError as e:
-        return ProviderResponse(output=None, error=response.json(),
-                                tokenUsage=TokenUsage(total=0, prompt=0, completion=0), cost=None, cached=None,
-                                logProbs=None)
 
     completion = CompletionResponse(**response.json())
 
