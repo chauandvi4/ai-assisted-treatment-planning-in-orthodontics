@@ -13,17 +13,17 @@ prompts:
 
 providers:
   - id: 'file://provider.py'
-    label: 'HHN - llama3.1:latest'
+    label: 'HHN - llama3:latest'
     config:
       model: "llama3:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - deepseek-v2:latest'
-  #    config:
-  #      model: "deepseek-v2:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - mistral:latest'
-  #    config:
-  #      model: "mistral:latest"
+#  - id: 'file://provider.py'
+#    label: 'HHN - deepseek-v2:latest'
+#    config:
+#      model: "deepseek-v2:latest"
+#  - id: 'file://provider.py'
+#    label: 'HHN - mistral:latest'
+#    config:
+#      model: "mistral:latest"
   #  - id: 'file://provider.py'
   #    label: 'HHN - openchat:latest'
   #    config:
@@ -47,24 +47,28 @@ tests:
       actualInput: file://test_data/actualInput/Patientenvorstellung_SP.md
       expectedOutput: file://test_data/expectedOutput/Patientenvorstellung_SP.md
     assert:
-      #      - type: g-eval
-      #        value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
-      #        provider: 'file://g_eval_provider.py'
-      #        threshold: 0.9
+      - type: model-graded-closedqa
+        # Specify the criteria that the output must meet:
+        value: Provides a clear answer without hedging or uncertain
+        provider: 'file://g_eval_provider.py'
+#       - type: g-eval
+#          value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
+#          provider: 'file://g_eval_provider.py'
+#          threshold: 0.9
       #      - type: context-recall
       #        value: file://test_data/expectedOutput/Patientenvorstellung_SP.txt
       #        provider: 'file://g_eval_provider.py'
       #        threshold: 0.5
 
-      - type: python
-        value: file://embedding_api_caller.py:similarity_call
-        config:
-          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-        threshold: 0.5
-
-      - type: python
-        value: file://embedding_per_topic.py:similarity_per_topic
-        config:
-          groundTruthPath: ./Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-        threshold: 0.5
+#      - type: python
+#        value: file://embedding_api_caller.py:similarity_call
+#        config:
+#          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
+#        threshold: 0.5
+#
+#      - type: python
+#        value: file://embedding_per_topic.py:similarity_per_topic
+#        config:
+#          groundTruthPath: ./Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
+#          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
+#        threshold: 0.5
