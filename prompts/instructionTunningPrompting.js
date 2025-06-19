@@ -1,4 +1,4 @@
-export default async function ({ vars }) {
+export default async function ({vars}) {
     const examples = JSON.parse(vars.examples); // Array of { input: string, output: string }
     const actualInput = vars.actualInput;
 
@@ -24,6 +24,7 @@ export default async function ({ vars }) {
     });
 
     promptString += `Erstelle jetzt die Problemliste für diese Anamnese: ${actualInput}\nProblemliste:`;
+    promptString += `Die Antwort muss auf deutsch formuliert sein.`;
 
     return promptString;
 }
