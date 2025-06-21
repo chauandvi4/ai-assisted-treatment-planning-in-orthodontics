@@ -33,7 +33,7 @@ def call_api(prompt: str, options: Dict[str, Any], context: Dict[str, Any]) -> P
 def request_provider_response(prompt: str, config: Dict[str, str]) -> ProviderResponse:
     load_dotenv()
     url = config.get('url', "https://inference.it.hs-heilbronn.de/api/chat/completions")
-
+    print(f"Request URL: {url}")
     new_payload = RequestPayload(messages=[Message(role="system", content="Alle Antworten müssen auf Deutsch verfasst werden."), Message(role="user", content=prompt)], **config)
 
     headers = {
