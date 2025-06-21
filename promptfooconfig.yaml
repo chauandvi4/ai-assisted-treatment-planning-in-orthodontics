@@ -3,6 +3,11 @@
 # Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
 
 description: "AI assisted treatment planning in orthodontics: Testing"
+commandLineOptions:
+  table: true
+  share: false
+  cache: false
+  maxConcurrency: 10
 
 prompts:
   - file://prompts/fewShotPrompting.js
@@ -12,18 +17,18 @@ prompts:
 
 
 providers:
-  - id: 'file://provider.py'
-    label: 'HHN - llama3.1:latest'
+  - id: litellm:stackit_llama3.3-70B-FP8
     config:
-      model: "llama3:latest"
+      apiBaseUrl: https://llm.hiqs.de
+
   #  - id: 'file://provider.py'
-  #    label: 'HHN - deepseek-v2:latest'
-  #    config:
-  #      model: "deepseek-v2:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - mistral:latest'
-  #    config:
-  #      model: "mistral:latest"
+#    label: 'HHN - deepseek-v2:latest'
+#    config:
+#      model: "deepseek-v2:latest"
+#  - id: 'file://provider.py'
+#    label: 'HHN - mistral:latest' b
+#    config:
+#      model: "mistral:latest"
   #  - id: 'file://provider.py'
   #    label: 'HHN - openchat:latest'
   #    config:
@@ -39,42 +44,14 @@ providers:
 
 defaultTest:
   options:
-    provider: 'file://provider.py'
+    provider:
+      id: litellm:stackit_llama3.3-70B-FP8
+      config:
+        apiBaseUrl: https://llm.hiqs.de
 
-tests:
-  - vars:
-      examples: file://data/extractData.js
-      actualInput: file://test_data/actualInput/Patientenvorstellung_SP.md
-      expectedOutput: file://test_data/expectedOutput/Patientenvorstellung_SP.md
-    assert:
-      - type: python
-        value: file://lang_detection.py:detect_lang
+      embedding:
+        id: litellm:e5-mistral-7b-instruct
         config:
-          lang: 'de'
+          apiBaseUrl: https://llm.hiqs.de/v1/
 
-      - type: context-recall
-        threshold: 0.9
-        value: file://test_data/expectedOutput/Patientenvorstellung_SP.txt
-        provider: 'file://g_eval_provider.py'
-      #       - type: g-eval
-      #          value: 'Stellen Sie sicher, dass die Antwort semantisch mit der erwarteten Problemliste {{expectedOutput}} übereinstimmt.'
-      #          provider: 'file://g_eval_provider.py'
-      #          threshold: 0.9
-      #      - type: context-recall
-      #        value: file://test_data/expectedOutput/Patientenvorstellung_SP.txt
-      #        provider: 'file://g_eval_provider.py'
-      #        threshold: 0.5
-
-#      - type: python
-#        value: file://embedding_api_caller.py:similarity_call
-#        config:
-#          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-#        threshold: 0.5
-#
-#      - type: python
-#        value: file://embedding_per_topic.py:similarity_per_topic
-#        config:
-#          groundTruthPath: ./Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-#          groundTruth: file://Extracted_anamnesis_plaintext/Fallvorstellung_BS.txt
-#        threshold: 0.5
-
+tests: file://test_generator.py:generate_tests
