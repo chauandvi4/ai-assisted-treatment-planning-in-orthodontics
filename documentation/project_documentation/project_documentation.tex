@@ -14,9 +14,11 @@
 \usepackage{geometry}
 \usepackage{booktabs}
 \usepackage{tcolorbox}
-
-
+\usepackage{hhline}
+\usepackage{makecell}
 \usepackage{hyperref}
+
+
 \hypersetup{
     ,colorlinks=true
     ,linkcolor=black
@@ -40,7 +42,6 @@
 
 \usepackage[headsepline]{scrlayer-scrpage}
 \usepackage{blindtext}
-\usepackage{blindtext}
 \pagestyle{scrheadings}
 \clearscrheadfoot
 \ihead{\hhnsubject: \reprttopic}
@@ -49,7 +50,7 @@
 \renewcommand*{\chapterheadstartvskip}{}
 
 % title page definition (begin)
-\titlehead{\flushright\includegraphics{graphics/hhn_en.png}}
+\titlehead{\flushright\includegraphics{graphics/hhn_en}}
 \subject{{\hhnsubject{} (\hhnsubjectnum{})}}
 \title{\reprttopic}
 \author{

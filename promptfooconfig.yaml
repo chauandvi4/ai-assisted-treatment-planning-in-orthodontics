@@ -20,15 +20,22 @@ providers:
   - id: litellm:stackit_llama3.3-70B-FP8
     config:
       apiBaseUrl: https://llm.hiqs.de
+  #  - id: litellm:stackit_gemma-3-27b
+  #    config:
+  #      apiBaseUrl: https://llm.hiqs.de
 
   #  - id: 'file://provider.py'
-#    label: 'HHN - deepseek-v2:latest'
-#    config:
-#      model: "deepseek-v2:latest"
-#  - id: 'file://provider.py'
-#    label: 'HHN - mistral:latest' b
-#    config:
-#      model: "mistral:latest"
+  #    label: 'HHN - deepseek-v2:latest'
+  #    config:
+  #      model: "deepseek-v2:latest"
+  #  - id: 'file://provider.py'
+  #    label: 'HHN - mistral:latest'
+  #    config:
+  #      model: "mistral:latest"
+  #  - id: 'file://provider.py'
+  #    label: 'HHN - llama3:latest'
+  #    config:
+  #      model: "llama3:latest"
   #  - id: 'file://provider.py'
   #    label: 'HHN - openchat:latest'
   #    config:
@@ -45,7 +52,7 @@ providers:
 defaultTest:
   options:
     provider:
-      id: litellm:stackit_llama3.3-70B-FP8
+      id: litellm:stackit_gemma-3-27b
       config:
         apiBaseUrl: https://llm.hiqs.de
 

@@ -1,13 +1,9 @@
-import json
 import os
-import random
 
 DATASET_PATH = "./test_data"
 
 
 def generate_tests():
-
-    print(os.listdir(DATASET_PATH))
     dataset_names = os.listdir(DATASET_PATH)
 
     test_cases = []
@@ -34,7 +30,7 @@ def generate_tests():
                 {
                     "type": "g-eval",
                     "value": [
-                        'Du bist ein erfahrener medizinischer Fachangestellter mit gutem Urteilsvermögen.',
+                        'Sie sind ein erfahrener medizinischer Fachangestellter mit gutem Urteilsvermögen.',
                         'Bewerte die folgende Problemliste daraufhin, ob sie plausibel von einem Menschen mit medizinischem Hintergrund erstellt wurde. Achte dabei auf Verständlichkeit, medizinische Logik und sprachliche Natürlichkeit.'
                     ],
                     "threshold": 0.8
@@ -73,27 +69,20 @@ def generate_tests():
                     ],
                     "threshold": 0.8
                 },
-
                 {
-                    "type": "g-eval",
-                    "value": [
-                        'Bewerten Sie, ob die Problemliste ausschließlich medizinisch relevante Begriffe enthält.',
-                        'Nicht-medizinische oder unspezifische Begriffe wie "Unwohlsein", "Probleme", "Krankheit" sind zu vermeiden.'
-
-                    ],
-                    "threshold": 0.8
+                    "type": "python",
+                    "value": f"file://cosine.py:calc_cosine_to_expected_output",
+                    "threshold": 0.9
                 },
-                # {
-                #     "type": "icontains",
-                #     "value": entry['name'],
-                #     "metric": "contains"
-                # },
-                # {
-                #     "type": "similar",
-                #     "value": entry["A"],
-                #     "provider": "huggingface:sentence-similarity:sentence-transformers/all-MiniLM-L6-v2",
-                #     "threshold" : 0.8
-                # }
+                {
+                    "type": "python",
+                    "value": f"file://cosine.py:similarity_per_topic",
+                    "threshold": 0,  # using threshold per top
+                    "config": {
+                        "threshold_per_topic": 0.7
+                    }
+                }
+
             ]
 
         }
