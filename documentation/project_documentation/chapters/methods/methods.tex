@@ -3,8 +3,11 @@
 
 
 \section{LLMs selections}
+\label{sec:llms-selections}
 
-To compare performance across different models, we selected the latest version of all available LLMs provided by Hochschule Heilbronn. The goal of our selections is to cover as many LLMs as possible and evaluate its up-to-date performance.
+In order to facilitate a comparative analysis of performance across a range of models, a selection was made of the latest versions of all available LLMs, with the additional stipulation that these were to be free of cost.
+Examples of such LLMs include those provided by Hochschule Heilbronn.
+The goal of the selections is to cover as many LLMs as possible and evaluate its up-to-date performance.\\
 
 Here are the models we selected:
 
@@ -52,8 +55,7 @@ The following equation illustrates this concept and can be interpreted as follow
 
 G-Eval was selected for the evaluation process on the basis of its performance, its capacity for more human-like evaluation, and its overall superiority in comparison to all other LLM-based metrics.~\cite{Liu2023}
 
-Given the restricted resources available, the LLM employed for the G-Eval framework is Llama3.3-70B-FP8, as opposed to gpt-4, as stipulated in the paper.
-
+Given the restricted resources available, the LLM employed for the G-Eval framework is Llama3.3-70B-FP8, as opposed to gpt-4, as stipulated in the paper.\\
 
 G-Eval tests used for the evaluation:
 
@@ -74,14 +76,13 @@ G-Eval tests used for the evaluation:
 
 \end{itemize}
 
-\subsection{Cosine-Similarity}
-\label{subsec:cosine-similiarity}
+\subsection{Similarity}
+\label{subsec:similiarity}
 
-\blindtext
+In order to ascertain whether the output of the LLM encompasses the same information as the ground truth, a cosine similarity calculation is performed.
+This is achieved by first generating the embeddings and subsequently calculating the cosine similarity.
 
-\subsection{Others}
-\label{subsec:other_metrics}
-\blindtext
+The e5-mistral-7b-instruct was selected as the optimal embedding model due to its superior performance in the MTEB leaderboard for German embedding models. \cite{HugginfaceMteb2025}
 
 
 \section{Prompt framework}
@@ -97,7 +98,7 @@ To evaluate how well each LLM performs, we used a tool called Promptfoo \cite{Pr
 \label{sec:prompt_technique}
 
 \subsection{Few-shot prompting}
-\label{sec:few_shot}
+\label{subsec:few_shot}
 Few-shot prompting \cite{FewShot2024} is a technique that provides demonstrations in the prompt to steer the model to better performance. The demonstrations serve as conditioning for subsequent examples where we would like the model to generate a response.
 
 In this project, we will provide examples of input-output pairs (anamnesis - problem list) before giving the model a new patient case. Here is the few-shot prompting format that we used:
@@ -118,8 +119,8 @@ In this project, we will provide examples of input-output pairs (anamnesis - pro
 \end{center}
 
 \subsection{Instruction tuning style prompts (structured prompt)}
-\label{sec:instruction_tunning}
-Instruction tunning style prompts \cite{MetaPrompt2024} is
+\label{subsec:instruction_tunning}
+Instruction tunning style prompts~\cite{MetaPrompt2024} is
 prompting technique that prioritizes the format and pattern of problems and solutions over specific content.
 
 Meta prompting and few-shot prompting have some differences.
@@ -146,5 +147,6 @@ Meta prompting focuses on a more structure-oriented approach as opposed to a con
         \textit{Erstelle jetzt die Problemliste für diese Anamnese:}
     \end{tcolorbox}
 \end{center}
+
 
 
