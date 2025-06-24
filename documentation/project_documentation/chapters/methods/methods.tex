@@ -31,6 +31,18 @@ Here are the models we selected:
 \end{table}
 
 
+\section{Promptfoo}
+\label{sec:promptfoo}
+
+To evaluate how well each LLM performs, we used a tool called Promptfoo. \cite{Promptfoo2025}
+This framework allows us to define test cases and run them across different models and prompts.
+More specifically, it can automate the process of switching between models to compare their performance on the same task, streamline the prompting process and identify which technique can lead to the most accurate and relevant results.
+
+
+\section{Load data}
+\label{sec:load_data}
+
+
 \section{Metrics}
 \label{sec:metrics}
 
@@ -47,7 +59,7 @@ The evaluation of the quality of these texts is achieved through the integration
 In the beginning it is generating a CoT by giving the evaluation criteria to a LLM. This is also mentioned as ``Auto CoT''.
 This generated CoT is then used to evaluate the metrics of the given input.
 Based on this reasoning, the LLM assigns a score by sampling from possible outcomes.
-The final score is computed as a weighted sum of the probabilities associated with each candidate score.
+The final score (ranging from 0 to 1) is computed as a weighted sum of the probabilities associated with each candidate score.
 
 The following equation illustrates this concept and can be interpreted as follows: ``The score is calculated as the sum of all probabilities that the LLM is willing to assign, multiplied by the probability of that outcome.''~\cite{Liu2023}
 
@@ -55,7 +67,8 @@ The following equation illustrates this concept and can be interpreted as follow
 
 G-Eval was selected for the evaluation process on the basis of its performance, its capacity for more human-like evaluation, and its overall superiority in comparison to all other LLM-based metrics.~\cite{Liu2023}
 
-Given the restricted resources available, the LLM employed for the G-Eval framework is Llama3.3-70B-FP8, as opposed to gpt-4, as stipulated in the paper.\\
+Given the restricted resources available, the LLM employed for the G-Eval framework is Llama3.3-70B-FP8, as opposed to gpt-4, as stipulated in the paper. % Citations openai, llama
+\\
 
 G-Eval tests used for the evaluation:
 
@@ -73,7 +86,6 @@ G-Eval tests used for the evaluation:
     Beispiel: ``Diabetes mellitus Typ 2'' und ``Zuckerkrankheit'' gelten als Duplikat.
     \item \textbf{(6) Checking if the formulation of the ouput is for physicians:}\\ Ist die Problemliste für medizinisches Fachpersonal klar und verständlich formuliert?
     Vermeiden Sie vage, mehrdeutige oder laienhafte Begriffe.
-
 \end{itemize}
 
 \subsection{Similarity}
@@ -84,14 +96,7 @@ This is achieved by first generating the embeddings and subsequently calculating
 
 The e5-mistral-7b-instruct was selected as the optimal embedding model due to its superior performance in the MTEB leaderboard for German embedding models. \cite{HugginfaceMteb2025}
 
-
-\section{Prompt framework}
-\label{sec:prompt_framework}
-To evaluate how well each LLM performs, we used a tool called Promptfoo \cite{Promptfoo2025}. This framework allows us to define test cases and run them across different models and prompts. More specifically, it can automate the process of switching between models to compare their performance on the same task, streamline the prompting process and identify which technique can lead to the most accurate and relevant results.
-
-
-\section{Load data}
-\label{sec:load_data}
+For the tests, the output is compared to the ground truth and the input file per topic.
 
 
 \section{Prompting techniques}
@@ -99,9 +104,10 @@ To evaluate how well each LLM performs, we used a tool called Promptfoo \cite{Pr
 
 \subsection{Few-shot prompting}
 \label{subsec:few_shot}
-Few-shot prompting \cite{FewShot2024} is a technique that provides demonstrations in the prompt to steer the model to better performance. The demonstrations serve as conditioning for subsequent examples where we would like the model to generate a response.
-
-In this project, we will provide examples of input-output pairs (anamnesis - problem list) before giving the model a new patient case. Here is the few-shot prompting format that we used:
+Few-shot prompting is a technique that provides demonstrations in the prompt to steer the model to better performance. \cite{FewShot2024}
+The demonstrations serve as conditioning for subsequent examples where we would like the model to generate a response.
+In this project, we will provide examples of input-output pairs (anamnesis - problem list) before giving the model a new patient case.
+Here is the few-shot prompting format that we used:
 
 
 \begin{center}
