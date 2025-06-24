@@ -7,7 +7,7 @@ export default async function ({vars}) {
     }
 
     if (!actualInput) {
-      throw new Error("Missing 'actualInput' in test vars");
+        throw new Error("Missing 'actualInput' in test vars");
     }
 
     let promptString = `Analysiere die Anamnese Schritt für Schritt.\n`;
@@ -24,6 +24,7 @@ export default async function ({vars}) {
     });
 
     promptString += `Erstelle jetzt die Problemliste für diese Anamnese: ${actualInput}\nProblemliste:`;
+    promptString += `Die Antwort muss auf deutsch formuliert sein.`;
 
     return promptString;
 }

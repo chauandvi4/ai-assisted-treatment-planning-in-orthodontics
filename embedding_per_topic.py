@@ -13,8 +13,7 @@ def similarity_per_topic(output: str, context) -> Union[bool, float, Dict[str, A
         'reason': '',
     }
 
-    splitted_groundTruth = split_markdown_by_headings(config.get('groundTruthPath'), heading_level=2)
-    print(f"{splitted_groundTruth=}")
+    splitted_groundTruth = split_markdown_by_headings(config.get('expectedOutputTxt'), heading_level=2)
     scores = []
 
     for section in splitted_groundTruth:

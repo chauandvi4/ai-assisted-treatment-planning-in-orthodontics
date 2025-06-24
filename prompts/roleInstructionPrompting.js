@@ -7,7 +7,7 @@ export default async function ({vars}) {
     }
 
     if (!actualInput) {
-      throw new Error("Missing 'actualInput' in test vars");
+        throw new Error("Missing 'actualInput' in test vars");
     }
 
     let promptString = `Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.\n`;
@@ -26,6 +26,7 @@ export default async function ({vars}) {
     });
 
     promptString += `Erstelle jetzt die Problemliste für diese Anamnese: ${actualInput}\nProblemliste:`;
+    promptString += `Die Antwort muss auf deutsch formuliert sein.`;
 
     return promptString;
 }
