@@ -6,7 +6,6 @@ description: "AI assisted treatment planning in orthodontics: Testing"
 commandLineOptions:
   table: true
   share: false
-  cache: false
   maxConcurrency: 10
 
 prompts:
@@ -17,9 +16,20 @@ prompts:
 
 
 providers:
-  - id: litellm:stackit_llama3.3-70B-FP8
+  - id: litellm:stackit_gemma-3-27b
     config:
       apiBaseUrl: https://llm.hiqs.de
+  #  - id: https
+  #    config:
+  #      method: POST
+  #      url: 'https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1/chat/completions'
+  #      headers:
+  #        'Content-Type': 'application/json'
+  #        'Authorization': 'Bearer {{env.STACKIT_API_KEY}}'
+  #      body:
+  #        messages: '{{messages | dump}}'
+  #        model: 'google/gemma-3-27b-it'
+  #      transformResponse: 'json.choices[0].message.content' # extract the "content" field from the response
   #  - id: litellm:stackit_gemma-3-27b
   #    config:
   #      apiBaseUrl: https://llm.hiqs.de
