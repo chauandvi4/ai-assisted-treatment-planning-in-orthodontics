@@ -11,10 +11,21 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{setspace}
-\usepackage{geometry}
+\usepackage[margin=0.25in]{geometry}
 \usepackage{booktabs}
 \usepackage{tcolorbox}
 \usepackage{hhline}
+
+\usepackage[table,xcdraw]{xcolor}
+
+
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% We will externalize the figures
+\usepgfplotslibrary{external}
+\tikzexternalize
+
 
 \usepackage{hyperref}
 \hypersetup{
@@ -97,5 +108,7 @@
     \cleardoublepage
     \bibliographystyle{\bibliostyle}
     \bibliography{\bibliofilename}
+
+    \input{./chapters/appendix/appendix}
 
 \end{document}

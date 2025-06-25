@@ -1,2 +1,30 @@
 \chapter{Result}
-\label{sec:result}
+\label{ch:result}
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            x tick label style={rotate=45, anchor=east},
+            ylabel=Score,
+            symbolic x coords={few shot, instruct tuning, role prompting, role instruction, CoT},
+            xtick=data,
+            enlargelimits=0.15,
+            legend style={at={(0.5,-0.4)}, anchor=north, legend columns=-1},
+            ybar=1.7,
+            ymin=0.69,
+            ymax=0.835,
+            bar width=10pt,
+        ]
+            \addplot coordinates {(few shot, 0.776) (instruct tuning, 0.731) (role prompting, 0.822) (role instruction, 0.758) (CoT, 0)};
+            \addplot coordinates {(few shot, 0.768) (instruct tuning, 0.736) (role prompting, 0.756) (role instruction, 0.691) (CoT, 0)};
+            \addplot coordinates {(few shot, 0.828) (instruct tuning, 0.821) (role prompting, 0.825) (role instruction, 0.828) (CoT, 0)};
+            \legend{mistral:latest, llama3.1:latest, google:gemma 27b}
+        \end{axis}
+    \end{tikzpicture}
+
+    \caption{First test run results}
+\end{figure}
+
+
+
