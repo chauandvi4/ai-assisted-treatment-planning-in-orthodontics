@@ -1,12 +1,31 @@
-\usepackage{blindtext}
-\usepackage[table,xcdraw]{xcolor}
-
-\begin{appendices}
+\begin{appendix}
     \chapter*{Appendix}
+    \section*{Appendix A - F1 Score Calculation}
+    
+To interpret the evaluation metrics used in our benchmark, it is important to understand how the F1 score is computed. The F1 score is a harmonic mean of precision and recall, two fundamental metrics derived from the confusion matrix. In binary classification, the confusion matrix consists of:
 
-    \section*{Test results}
+\begin{itemize}
+    \item \textbf{True Positives (TP)}: Correctly predicted positives
+    \item \textbf{False Positives (FP)}: Incorrectly predicted positives
+    \item \textbf{False Negatives (FN)}: Missed actual positives
+\end{itemize}
+
+From these components, precision and recall are defined as:
+
+\[
+\text{Precision} = \frac{TP}{TP + FP}, \quad \text{Recall} = \frac{TP}{TP + FN}
+\]
+
+The F1 score is then calculated as:
+
+\[
+\text{F1 Score} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\]
+
+This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure of a model’s performance, particularly in cases of class imbalance.
+
+    \section*{Appendix B - Test results}
     \label{sec:test-results}
-
 
     \centering
 
@@ -88,6 +107,8 @@
         \caption{Third run: google/gemma 27b it}
         \label{tab:third-google}
     \end{table}
+ 
+\end{appendix}
 
 
-\end{appendices}
+
