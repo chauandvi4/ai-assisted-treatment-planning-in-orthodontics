@@ -14,14 +14,14 @@ Here are the selected models:
     \centering
     \begin{tabular}{l p{12cm}}
         \toprule
-        \textbf{Model}        & \textbf{Reason for Selection}                                                                                                                                                                                    \\
+        \textbf{Model}        & \textbf{Reason for Selection}                                                                                                                                                                                                \\
         \midrule
-        LLaMA3:latest (8.0B)  & Used as a reference model to compare with the fine-tuned models.                                                                                                                                                 \\
-        Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast inference and long-context handling. \cite{jiang2023mistral7b}                                                                 \\
-        Gemma 2 (27B)         & A transformer model with interleaved local-global and grouped-query attention for long-context handling. \cite{gemmateam2024gemma2improvingopen}                                                                 \\
-        Phi3.5:latest (3.8B)  & A lightweight open model with a 128K context window, optimized for reasoning, instruction following, and long-context tasks.\cite{Phi2024}                                                                       \\
-        Qwen2.5 (14B)         & Offering performance across tasks like reasoning, coding, and alignment. \cite{Qwen2024-oe}                                                                                                                      \\
-        Mixtral 8 (22B)       & A MoE model that offers multilingual understanding, math reasoning, code generation, function calling, and constrained output, and strong performance on large document tasks. \cite{promptingguideMixtral8x22B} \\
+        LLaMA3:latest (8.0B)  & Used as a reference model to compare with the fine-tuned models.                                                                                                                                                            \\
+        Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast inference and long-context handling. \cite{jiang2023mistral7b}                                                           \\
+        Gemma 2 (27B)         & A transformer model with interleaved local-global and grouped-query attention for long-context handling. \cite{gemmateam2024gemma2improvingopen}    \\
+        Phi3.5:latest (3.8B)  & A lightweight open model with a 128K context window, optimized for reasoning, instruction following, and long-context tasks.\cite{Phi2024}                                                                                   \\
+        Qwen2.5 (14B)         & Offering performance across tasks like reasoning, coding, and alignment. \cite{Qwen2024-oe}                                                                                                                                  \\
+        Mixtral 8 (22B)       & A MoE model that offers multilingual understanding, math reasoning, code generation, function calling, and constrained output, and strong performance on large document tasks. \cite{promptingguideMixtral8x22B}\\
         \bottomrule
     \end{tabular}
     \caption{Selected LLMs and reasons for inclusion in the benchmark evaluation.}
@@ -96,6 +96,7 @@ This separation is essential to the experimental design, as the LLMs will be giv
 \label{sec:prompt_technique}
 
 The selected models were evaluated across five different prompting techniques to examine their influence on the quality of generated problem lists from German orthodontic anamneses. The prompting techniques applied were: (1) \textit{}{role-based prompts with few-shot examples}, (2) \textit{instruction-based prompts with few-shot examples}, (3) \textit{combined role and instruction prompts with few-shot examples}, (4) \textit{high-level chain-of-thought (CoT) reasoning with few-shot examples}, and (5) \textit{pure few-shot prompts} without explicit role or instruction. Each prompt style is used to optimize model generation results by altering the context and task expectations.
+All the prompting details can be found in \textbf{Appendix B}.
 
 \subsection{Few-shot prompting}
 \label{sec:few_shot}
@@ -105,123 +106,46 @@ Few-shot prompting offers two main benefits: it greatly reduces the need for lar
 
 However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data \cite{FewShot2024}.
 
-This project will provide 5 examples of input-output pairs (anamnesis - problem list) before giving the model a new anamnesis case. Here is the few-shot prompting format that was used:
-
-\begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
-        \textit{Extrahiere eine strukturierte Problemliste (Diagnosen, Anomalien und klinisch relevante Befunde) aus der folgenden kieferorthopädischen Anamnese.} \\
-        \textbf{\textit{Beispiel 1:}} \\
-        \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...}\\
-        \textbf{...} \\
-        \textit{Erstelle jetzt die Problemliste für diese Anamnese:}
-        \textit{Problemliste: ...}\\
-        \textit{Die Antwort muss auf deutsch formuliert sein.}
-    \end{tcolorbox}
-\end{center}
+This project will provide five examples of input-output pairs (anamnesis - problem list) before giving the model a new anamnesis case.
 
 \subsection{Instruction tuning style prompts (structured prompt)}
 \label{sec:instruction_tunning}
 Instruction tuning style prompts \cite{MetaPrompt2024} is prompting technique that prioritizes the format and pattern of problems and solutions over specific content.
 
-Meta-prompting and few-shot prompting have some differences. Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes \cite{Zhang2023}.
+Meta-prompting and few-shot prompting have some differences.
+Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes \cite{Zhang2023}.
 
-In the implementation, the instruction-based prompts included five input-output demonstrations (few-shot examples) in addition to the explicit task instructions. These examples provide contextual grounding which can help the model perform better in a specific clinical domain.
-
-\begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
-
-        \textit{\textbf{Instruktion}: \\
-        Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
-        Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
-        Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
-        Medizinische/orthodontische Terminologie verwenden.
-        Nur die Rangliste ausgeben.\\
-        }
-        \textbf{\textit{Beispiel 1:}} \\
-        \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...}\\
-        \textbf{...} \\
-        \textit{Erstelle jetzt die Problemliste für diese Anamnese:}
-        \textit{Problemliste: ...}\\
-        \textit{Die Antwort muss auf deutsch formuliert sein.}
-    \end{tcolorbox}
-\end{center}
+In the implementation, the instruction-based prompts included five input-output demonstrations (few-shot examples) in addition to the explicit task instructions.
+These examples provide contextual grounding which can help the model perform better in a specific clinical domain.
 
 \subsection{Role-based prompts}
-Role-based prompting is a strategy where the model is guided by assigning it a specific identity or persona that aligns with the task to control the style or accuracy of its responses \cite{learnpromptingAssigningRoles}. This means, by giving the model as an expert in a domain (e.g., a physician, lawyer, or teacher), it tends to produce more contextually accurate,  reliable outputs and helps align its responses with domain-specific expectations.
+Role-based prompting is a strategy where the model is guided by assigning it a specific identity or persona that aligns with the task to control the style or accuracy of its responses \cite{learnpromptingAssigningRoles}.
+This means, by giving the model as an expert in a domain (e.g., a physician, lawyer, or teacher), it tends to produce more contextually accurate,  reliable outputs and helps align its responses with domain-specific expectations.
 
-In the implementation, a role-based prompt in which the assigned role is an experienced orthodontist was adopted. This was followed by five few-shot examples of anamnesis - problem list mappings.
-\begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
-        \textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
-        \textbf{\textit{Beispiel 1:}} \\
-        \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...} \\
-        \textbf{...} \\
-        \textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
-        \textit{Problemliste: ...} \\
-        \textit{Die Antwort muss auf Deutsch formuliert sein.}
-    \end{tcolorbox}
-\end{center}
+In the implementation, a role-based prompt in which the assigned role is an experienced orthodontist was adopted.
+This was followed by five few-shot examples of anamnesis - problem list mappings.
 
 \subsection{Role-based and Instruction tuning style prompts}
-Combining role-based prompting with instruction-tuning-style prompts offers the advantages of both techniques. For this prompt technique, role-based identity framing (as an expert orthodontist) was combined with a detailed instruction set, followed by five few-shot examples.
-
-\begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
-        \textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
-        \textit{\textbf{Instruktion}: \\
-        Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
-        Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
-        Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
-        Medizinische/orthodontische Terminologie verwenden.
-        Nur die Rangliste ausgeben.\\
-        }
-        \textbf{\textit{Beispiel 1:}} \\
-        \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...} \\
-        \textbf{...} \\
-        \textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
-        \textit{Problemliste: ...} \\
-        \textit{Die Antwort muss auf Deutsch formuliert sein.}
-    \end{tcolorbox}
-\end{center}
+Combining role-based prompting with instruction-tuning-style prompts offers the advantages of both techniques.
+For this prompt technique, role-based identity framing (as an expert orthodontist) was combined with a detailed instruction set, followed by five few-shot examples.
 
 \subsection{High level Chain-of-thoughts}
 \label{subsec:high-level-chain-of-thoughts}
 
-CoT prompting is a method designed to include intermediate reasoning steps that lead to a final output. It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning  \cite{Wei2022Chain}.
+CoT prompting is a method designed to include intermediate reasoning steps that lead to a final output.
+It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning  \cite{Wei2022Chain}.
 
-Sufficiently LLMs can generate chains of thought if demonstrations of CoT reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
+Sufficiently, LLMs can generate chains of thought if demonstrations of CoT reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}.
+This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
 
 In the project's context, generating a problem list from orthodontic anamneses also involves various domain-specific reasoning steps, such as identifying clinical information, interpreting their meaning, and mapping them to medical terminology. Therefore, CoT prompting is theoretically best suited for this task.
 
 However, CoT prompting requires access to valid logical reasoning that reveals how the ground truth was constructed.
 In the dataset, due to limited documentation on how the orthodontic specialists derived the original problem lists, precise reasoning chains could not be created.
 
-As a result, only high-level CoT prompts were conducted. These guide the model to analyze each part of the anamnesis step by step but do not explicitly tell the exact expert reasoning process. This approach maintains some of the benefits of CoT even with a limitation on the dataset.
-
-\begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
-        \textit{Analysiere die Anamnese Schritt für Schritt.} \\
-        \textit{Für jeden Abschnitt:
-            \begin{enumerate}
-                \item Gib eine kurze Zusammenfassung des Befunds.
-                \item Prüfe, ob er auf ein kieferorthopädisch relevantes Problem hindeutet.
-                \item Wenn ja, beschreibe das Problem klar und spezifisch.
-            \end{enumerate}}
-        \textit{Wiederhole dies für alle Abschnitte und gib am Ende eine vollständige Problemliste aus.} \\
-        \textbf{\textit{Beispiel 1:}} \\
-        \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...} \\
-        \textbf{...} \\
-        \textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
-        \textit{Problemliste:} \\
-        \textit{Die Antwort muss auf Deutsch formuliert sein.}
-    \end{tcolorbox}
-\end{center}
-
+As a result, only high-level CoT prompts were conducted.
+These guide the model to analyze each part of the anamnesis step by step but do not explicitly tell the exact expert reasoning process.
+This approach maintains some of the benefits of CoT even with a limitation on the dataset.
 
 \section{Metrics}
 \label{sec:metrics}
@@ -253,7 +177,7 @@ G-Eval was selected for the evaluation process on the basis of its performance, 
 
 Given the restricted resources available, the LLM employed for the G-Eval framework is gemma 3 (27B), as opposed to gpt-4, as stipulated in the paper. % Citations openai, llama
 \\
-The G-eval tests are provided in the \textbf{Appendix B}.
+The G-eval tests are provided in the \textbf{Appendix C}.
 
 \subsection{Similarity}
 \label{subsec:similiarity}
