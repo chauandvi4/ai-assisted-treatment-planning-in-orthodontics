@@ -89,7 +89,7 @@ However, its main drawback is that performance typically falls short of fine-tun
 In this project, we will provide 5 examples of input-output pairs (anamnesis - problem list) before giving the model a new anamnesis case. Here is the few-shot prompting format that we used:
 
 \begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Extrahiere eine strukturierte Problemliste (Diagnosen, Anomalien und klinisch relevante Befunde) aus der folgenden kieferorthopädischen Anamnese.} \\
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
@@ -113,7 +113,7 @@ Meta-prompting and few-shot prompting have some differences. Meta prompting focu
 In our implementation, the instruction-based prompts included five input-output demonstrations (few-shot examples) in addition to the explicit task instructions. These examples provide contextual grounding which can help the model perform better in a specific clinical domain.
 
 \begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
 
         \textit{\textbf{Instruktion}:
             \begin{itemize}
@@ -142,12 +142,9 @@ Role-based prompting is a strategy where the model is guided by assigning it a s
 
 In our implementation, we adopted a role-based prompt in which the assigned the role is an experienced orthodontist. This was followed by five few-shot examples of anamnesis - problem list mappings.
 \begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
         \textbf{\textit{Beispiel 1:}} \\
-        \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...} \\
-        \textbf{\textit{Beispiel 2:}} \\
         \textit{Anamnese: ...} \\
         \textit{Problemliste: ...} \\
         \textbf{...} \\
@@ -161,7 +158,7 @@ In our implementation, we adopted a role-based prompt in which the assigned the 
 Combining role-based prompting with instruction-tuning-style prompts offers the advantages of both techniques. For this prompt technique, we combined role-based identity framing (as an expert orthodontist) with a detailed instruction set, followed by five few-shot examples.
 
 \begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
         \textbf{Instruktion:}
         \begin{itemize}
@@ -186,7 +183,7 @@ Combining role-based prompting with instruction-tuning-style prompts offers the 
 
 Chain-of-thought (CoT) prompting is a method designed to include intermediate reasoning steps that lead to a final output. It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning. \cite{Wei2022Chain}
 
-Sufficiently large ;anguage models can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
+Sufficiently large language models can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
 
 In our context, generating a problem list from orthodontic anamneses also involves various domain-specific reasoning steps, such as identifying clinical information, interpreting their meaning, and mapping them to medical terminology. Therefore, CoT prompting is theoretically best suited for this task.
 
@@ -195,7 +192,7 @@ However, Chain-of-Thought prompting requires access to valid logical reasoning t
 As a result, we conduct only high-level CoT prompts. These guide the model to analyze each part of the anamnesis step by step but do not explicitly tell the exact expert reasoning process. This approach maintains some of the benefits of CoT even with a limitation on the dataset.
 
 \begin{center}
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Analysiere die Anamnese Schritt für Schritt.} \\
         \textit{Für jeden Abschnitt:}
         \begin{enumerate}
