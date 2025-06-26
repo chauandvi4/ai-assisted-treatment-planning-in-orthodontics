@@ -27,13 +27,111 @@
 	
 	This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure of a model’s performance, particularly in cases of class imbalance.
 	
-	\newpage
+	\section*{Appendix B  - Prompt details}
 	
+	\begin{enumerate}[label=\textbf{(\alph*)}]
+		\item \textbf{Few-shot prompting} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Extrahiere eine strukturierte Problemliste (Diagnosen, Anomalien und klinisch relevante Befunde) aus der folgenden kieferorthopädischen Anamnese.} \\
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...}\\
+				\textbf{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:}
+				\textit{Problemliste: ...}\\
+				\textit{Die Antwort muss auf deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{Instruction tunning style prompts (structured prompt)} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				
+				\textit{\textbf{Instruktion}: \\
+					Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+					Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+					Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+					Medizinische/orthodontische Terminologie verwenden.
+					Nur die Rangliste ausgeben.\\
+				}
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...}\\
+				\textbf{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:}
+				\textit{Problemliste: ...}\\
+				\textit{Die Antwort muss auf deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{Role-based prompting} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...} \\
+				\textbf{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
+				\textit{Problemliste: ...} \\
+				\textit{Die Antwort muss auf Deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{Role-based and Instruction tuning style prompts} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
+				\textit{\textbf{Instruktion}: \\
+					Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+					Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+					Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+					Medizinische/orthodontische Terminologie verwenden.
+					Nur die Rangliste ausgeben.\\
+				}
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...} \\
+				\textbf{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
+				\textit{Problemliste: ...} \\
+				\textit{Die Antwort muss auf Deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{High level Chain-of-thoughts}
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Analysiere die Anamnese Schritt für Schritt.} \\
+				\textit{Für jeden Abschnitt: 
+					\begin{enumerate}
+						\item Gib eine kurze Zusammenfassung des Befunds.
+						\item Prüfe, ob er auf ein kieferorthopädisch relevantes Problem hindeutet.
+						\item Wenn ja, beschreibe das Problem klar und spezifisch.
+				\end{enumerate}}
+				\textit{Wiederhole dies für alle Abschnitte und gib am Ende eine vollständige Problemliste aus.} \\
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...} \\
+				\textbf{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
+				\textit{Problemliste:} \\
+				\textit{Die Antwort muss auf Deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+	\end{enumerate}
 	
-	\section*{Appendix B - Evaluation metrics}
+	\section*{Appendix C - Evaluation metrics}
 	\label{sec:appendix-b---tests}
 	
 	\subsection*{G-Eval tests}
+	
 	\label{subsec:g-eval-tests}
 	
 	\begin{enumerate}[label=\textbf{(\alph*)}]
@@ -60,7 +158,7 @@
 	
 	\newpage
 	
-	\section*{Appendix C - Evaluation results}
+	\section*{Appendix D - Evaluation results}
 	\label{sec:test-results}
 	\subsection*{Evaluation Results for German capacities - LM Evaluation Harness}
 	\label{subsec:language-tests-result}
