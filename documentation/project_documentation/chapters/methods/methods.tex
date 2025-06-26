@@ -84,7 +84,7 @@ The selected models were evaluated across five different prompting techniques to
 Few-shot prompting \cite{FewShot2024}\xspace is a technique that provides demonstrations in the prompt to steer the model to better performance. In other words, it provides input-output demonstrations in the prompt to help the model on the task's expected outcome.
 
 Few-shot learning offers two main benefits: it greatly reduces the need for large amounts of task-specific data, and it lowers the risk of a model learning a very narrow or biased view from fine-tuning on a limited dataset.
-However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data. \cite{FewShot2024}
+However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data \cite{FewShot2024}. 
 
 In this project, we will provide 5 examples of input-output pairs (anamnesis - problem list) before giving the model a new anamnesis case. Here is the few-shot prompting format that we used:
 
@@ -105,7 +105,7 @@ In this project, we will provide 5 examples of input-output pairs (anamnesis - p
 \label{sec:instruction_tunning}
 Instruction tuning style prompts \cite{MetaPrompt2024} is prompting technique that prioritizes the format and pattern of problems and solutions over specific content.
 
-Meta-prompting and few-shot prompting have some differences. Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes. \cite{Zhang2023}
+Meta-prompting and few-shot prompting have some differences. Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes \cite{Zhang2023}. 
 
 In our implementation, the instruction-based prompts included five input-output demonstrations (few-shot examples) in addition to the explicit task instructions. These examples provide contextual grounding which can help the model perform better in a specific clinical domain.
 
@@ -172,7 +172,7 @@ Combining role-based prompting with instruction-tuning-style prompts offers the 
 \subsection{High level Chain-of-thoughts}
 \label{subsec:high-level-chain-of-thoughts}
 
-Chain-of-thought (CoT) prompting is a method designed to include intermediate reasoning steps that lead to a final output. It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning. \cite{Wei2022Chain}
+Chain-of-thought (CoT) prompting is a method designed to include intermediate reasoning steps that lead to a final output. It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning  \cite{Wei2022Chain}.
 
 Sufficiently large language models can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
 
