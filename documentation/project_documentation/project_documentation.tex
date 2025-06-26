@@ -6,49 +6,51 @@
 %  Copyright (c) 2020 . All rights reserved.
 %
 \documentclass[12pt,toc=bib,toc=listof]{scrreprt}
-\usepackage[english]{babel}
+
+% Language and encoding
+\usepackage[english]{babel} 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+
+% Math, layout, and formatting
+\usepackage{amsmath}
 \usepackage{setspace}
-\usepackage[margin=0.25in]{geometry}
+\usepackage[margin=1in]{geometry}
+\usepackage{float}
+\usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{tcolorbox}
-\usepackage{hhline}
-\usepackage{appendix}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array}
 \usepackage[table,xcdraw]{xcolor}
+\usepackage{hhline}
+\usepackage[toc,page]{appendix}
 
-
+% Graphics and plots
+\usepackage{graphicx}
 \usepackage{pgfplots}
 \pgfplotsset{width=10cm,compat=1.9}
+%\usepgfplotslibrary{external}
+%\tikzexternalize
 
-% We will externalize the figures
-\usepgfplotslibrary{external}
-\tikzexternalize
-
-
+% Hyperlinks
 \usepackage{hyperref}
 \hypersetup{
-    ,colorlinks=true
-    ,linkcolor=black
-    ,citecolor=blue
-    ,filecolor=blue
-    ,urlcolor=blue
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=blue,
+	filecolor=blue,
+	urlcolor=blue
 }
+\usepackage{doi}
 
-% Subject related values (need updating)
-\newcommand{\hhnsubject}{SEM, Deep Learning}
-\newcommand{\hhnsubjectnum}{172371}
-\newcommand{\hhnlecturer}{Ruben Nuredini, Ph.D}
-% Student related values (need to be updated)
-\newcommand{\reprttopic}{AI-Assisted Treatment Planning in Orthodontics}
-\newcommand{\bibliostyle}{plain}
-\newcommand{\bibliofilename}{references}
+% Bibliography
+\usepackage[style=ieee,url=true,doi=true,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
 
-\usepackage{ifpdf}
-\usepackage{graphicx}
-
-
+% Page style
 \usepackage[headsepline]{scrlayer-scrpage}
 \usepackage{blindtext}
 \pagestyle{scrheadings}
@@ -58,58 +60,56 @@
 \renewcommand*{\chapterpagestyle}{scrheadings}
 \renewcommand*{\chapterheadstartvskip}{}
 
-% title page definition (begin)
+% Metadata
+\newcommand{\hhnsubject}{SEM, Deep Learning}
+\newcommand{\hhnsubjectnum}{172371}
+\newcommand{\hhnlecturer}{Ruben Nuredini, Ph.D}
+\newcommand{\reprttopic}{AI-Assisted Treatment Planning in Orthodontics}
+
+% Title page
 \titlehead{\flushright\includegraphics{graphics/hhn_en.png}}
 \subject{{\hhnsubject{} (\hhnsubjectnum{})}}
 \title{\reprttopic}
 \author{
-    \href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
-    \href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
-    \href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
+	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
+	\href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
 }
-%% Never set date to a specific value
 \publishers{Submitted to \hhnlecturer}
-% title page definition (end)
 
 \begin{document}
-    \pagenumbering{arabic}
-    \selectlanguage{english}
-    \maketitle
-    \newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
-    \addappheadtotoc
-    \tableofcontents
-    \addchap{List of Abbreviations} % (fold)
-    \label{sec:listofabbrv}
-
-    \begin{description}
-        \item[LLMs:] Large Language Models
-    \end{description}
-    % chapter listofabbrv (end)
-
-    % Deactivated for now
-    %\listoffigures
-    %\listoftables
-
-    \onehalfspacing
-
-
-
-    \input{./chapters/introduction/introduction}
-
-    \input{./chapters/methods/methods}
-
-    \input{./chapters/results/results}
-
-    \input{./chapters/discussion/discussion}
-
-    % chapter conclusion (end)
-
-    \newcommand{\bibname}{References}
-    \label{sec:references}
-    \cleardoublepage
-    \bibliographystyle{\bibliostyle}
-    \bibliography{\bibliofilename}
-
-    \input{./chapters/appendix/appendix}
-
+	\pagenumbering{arabic}
+	\selectlanguage{english}
+	\maketitle
+	\newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
+	\tableofcontents
+	\addchap{List of Abbreviations} % (fold)
+	\label{sec:listofabbrv}
+	
+	\begin{description}
+		\item[LLMs:] Large language models \end{description}
+	% chapter listofabbrv (end)
+	
+	% Deactivated for now
+	%\listoffigures
+	%\listoftables
+	
+	\onehalfspacing
+	
+	\input{./chapters/introduction/introduction}
+	
+	\input{./chapters/methods/methods}
+	
+	\input{./chapters/results/results}
+	
+	\input{./chapters/discussion/discussion}
+	
+	% chapter conclusion (end)
+	
+	\def\bibname{References}
+	\label{sec:references}
+	\printbibliography
+	
+	\input{./chapters/appendix/appendix}
+	
 \end{document}
