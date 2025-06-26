@@ -3,10 +3,15 @@
 
 
 \section{LLMs selections}
+\label{sec:llms-selections}
 
-To compare performance between different models, we selected the latest version (Table \ref{tab:model_selection}) of all available LLMs provided by Hochschule Heilbronn and ran the LM Evaluation Harness - an evaluation benchmark \cite{evalHarness2024}. The goal of our selections is to cover as many LLMs as possible and to evaluate its current performance. Another key reason for running this benchmark was to evaluate how well these models perform in German, since our overall objective is to support the extraction of problem lists from German medical anamneses. Language-specific performance, especially in non-English clinical settings, is often underexplored, yet it is critical for real-world applications. 
+In order to facilitate a comparative analysis of performance across a range of models, a selection was made of the latest versions of all available LLMs, with the additional stipulation that these were to be free of cost.
+Examples of such LLMs include those provided by Hochschule Heilbronn.
+The goal of the selections is to cover as many LLMs as possible and evaluate its up-to-date performance.\\
 
-Here are the models that we selected:
+% Explain how we selected those models e.g. language benchmarking
+
+Here are the models we selected:
 
 \begin{table}[h!]
 	\centering
@@ -26,9 +31,9 @@ Here are the models that we selected:
 	\label{tab:model_selection}
 \end{table}
 
-We used LM Evaluation Harness to benchmark these models with the \texttt{xquad\_de} dataset. LM Evaluation Harness is an open source framework designed for a fair, reproducible, and extensible evaluation of language models. According to its authors \cite{evalHarness2024}, it standardizes the way LLMs are tested in a wide range of tasks, which simplifies the process of comparisons of results. The tool is widely used for evaluating model performance across tasks like question answering, classification, translation, etc. 
+We used LM Evaluation Harness to benchmark these models with the \texttt{xquad\_de} dataset. LM Evaluation Harness is an open source framework designed for a fair, reproducible, and extensible evaluation of language models. According to its authors \cite{evalHarness2024}, it standardizes the way LLMs are tested in a wide range of tasks, which simplifies the process of comparisons of results. The tool is widely used for evaluating model performance across tasks like question answering, classification, translation, etc.
 
-For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German, especially in zero-shot cross-lingual settings. UUsing the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models. 
+For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German, especially in zero-shot cross-lingual settings. UUsing the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models.
 
 With the German capacities benchmark, we report on two evaluation metrics: Exact match (EM) and F1 score, following the conventions of the original SQuAD evaluation \cite{rajpurkar2016squad}. The Exact Match metric measures the percentage of predictions that match exactly the ground truth answers, without any difference in wording. It is a strict measure of correctness, which is particularly useful for tasks requiring high precision. The F1 score, on the other hand, is the harmonic mean of precision and recall \cite{v7labsScoreMachine}, calculated on the token level. Therefore, maximizing the F1 score implies simultaneously maximizing both precision and recall. Thus, the F1 score has become the choice of researchers for evaluating their models in conjunction with accuracy. It allows for partial matches, or in other words, the predicted answer that closely overlaps with the ground true. In our use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match. The details of F1 calculation is discussed in \textbf{Appendix A}.
 
@@ -58,6 +63,9 @@ With the German capacities benchmark, we report on two evaluation metrics: Exact
 
 Based on the benchmark results (Table \ref{tab:model_benchmark}), the three models that performed the best in terms of the F1 score in the German text were \textbf{Mistral}, \textbf{LLaMA3} and \textbf{Gemma 2}. These models demonstrated stronger comprehension capabilities in the German language, which is essential for our project's target goal. With this zero-shot language benchmarking step, we were able to make a well-informed selection of models suitable for the next testing steps.
 
+To evaluate how well each LLM performs, we used a tool called Promptfoo. \cite{Promptfoo2025}
+This framework allows us to define test cases and run them across different models and prompts.
+More specifically, it can automate the process of switching between models to compare their performance on the same task, streamline the prompting process and identify which technique can lead to the most accurate and relevant results.
 
 \section{Prompt framework}
 \label{sec:prompt_framework}
@@ -75,9 +83,9 @@ The selected models were evaluated across five different prompting techniques to
 
 \subsection{Few-shot prompting}
 \label{sec:few_shot}
-Few-shot prompting \cite{FewShot2024} is a technique that provides demonstrations in the prompt to steer the model to better performance. In other words, it provides input-output demonstrations in the prompt to help the model on the task's expected outcome. 
+Few-shot prompting \cite{FewShot2024} is a technique that provides demonstrations in the prompt to steer the model to better performance. In other words, it provides input-output demonstrations in the prompt to help the model on the task's expected outcome.
 
-Few-shot learning offers two main benefits: it greatly reduces the need for large amounts of task-specific data, and it lowers the risk of a model learning a very narrow or biased view from fine-tuning on a limited dataset. However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data.\cite{FewShot2024}. 
+Few-shot learning offers two main benefits: it greatly reduces the need for large amounts of task-specific data, and it lowers the risk of a model learning a very narrow or biased view from fine-tuning on a limited dataset. However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data.\cite{FewShot2024}.
 
 In this project, we will provide 5 examples of input-output pairs (anamnesis - problem list) before giving the model a new anamnesis case. Here is the few-shot prompting format that we used:
 
@@ -107,7 +115,7 @@ In our implementation, the instruction-based prompts included five input-output 
 
 \begin{center}
 	\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
-		
+
 		\textit{\textbf{Instruktion}:
 			\begin{itemize}
 				\item  Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.
@@ -133,7 +141,7 @@ In our implementation, the instruction-based prompts included five input-output 
 \subsection{Role-based prompts}
 Role-based prompting is a strategy where the model is guided by assigning it a specific identity or persona that aligns with the task to control the style or accuracy of its responses \cite{learnpromptingAssigningRoles}. This means, by giving the model as an expert in a domain (e.g., a physician, lawyer, or teacher), it tends to produce more contextually accurate,  reliable outputs and helps align its responses with domain-specific expectations.
 
-In our implementation, we adopted a role-based prompt in which the assigned the role is an experienced orthodontist. This was followed by five few-shot examples of anamnesis - problem list mappings. 
+In our implementation, we adopted a role-based prompt in which the assigned the role is an experienced orthodontist. This was followed by five few-shot examples of anamnesis - problem list mappings.
 \begin{center}
 	\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
 		\textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
@@ -151,7 +159,7 @@ In our implementation, we adopted a role-based prompt in which the assigned the 
 \end{center}
 
 \subsection{Role-based and Instruction tuning style prompts}
-Combining role-based prompting with instruction-tuning-style prompts offers the advantages of both techniques. For this prompt technique, we combined role-based identity framing (as an expert orthodontist) with a detailed instruction set, followed by five few-shot examples. 
+Combining role-based prompting with instruction-tuning-style prompts offers the advantages of both techniques. For this prompt technique, we combined role-based identity framing (as an expert orthodontist) with a detailed instruction set, followed by five few-shot examples.
 
 \begin{center}
 	\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
@@ -178,7 +186,7 @@ Combining role-based prompting with instruction-tuning-style prompts offers the 
 
 Chain-of-thought (CoT) prompting is a method designed to include intermediate reasoning steps that lead to a final output. It  enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning. \cite{Wei2022Chain}
 
-Sufficiently large ;anguage models can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer. 
+Sufficiently large ;anguage models can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
 
 In our context, generating a problem list from orthodontic anamneses also involves various domain-specific reasoning steps, such as identifying clinical information, interpreting their meaning, and mapping them to medical terminology. Therefore, CoT prompting is theoretically best suited for this task.
 
@@ -264,3 +272,10 @@ The e5-mistral-7b-instruct was selected as the optimal embedding model due to it
 
 For the tests, the output is compared to the ground truth and the input file per topic.
 
+
+
+
+\section{Test implementation}
+\label{sec:test-implementation}
+
+Three runs are performed to collect test data. Each run
