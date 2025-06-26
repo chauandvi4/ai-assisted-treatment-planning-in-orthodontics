@@ -19,7 +19,7 @@ Here are the models we selected:
         \toprule
         \textbf{Model}        & \textbf{Reason for Selection}                                                                                                                                                                                                \\
         \midrule
-        LLaMA3:latest (8.0B)  & Used as a reference model to compared with the fine-tuned models.                                                                                                                                                            \\
+        LLaMA3:latest (8.0B)  & Used as a reference model to compare with the fine-tuned models.                                                                                                                                                            \\
         Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast, memory-efficient inference and long-context handling. \cite{jiang2023mistral7b}                                                           \\
         Gemma 2 (27B)         & A open-weight Transformer model with interleaved local-global and grouped-query attention for long-context handling, outperforming peers in its class and rivaling larger models. \cite{gemmateam2024gemma2improvingopen}    \\
         Phi3.5:latest (3.8B)  & A lightweight open model with a 128K context window, optimized for reasoning, instruction following, and long-context tasks.\cite{Phi2024}                                                                                   \\
@@ -33,9 +33,9 @@ Here are the models we selected:
 
 We used LM Evaluation Harness to benchmark these models with the \texttt{xquad\_de} dataset. LM Evaluation Harness is an open source framework designed for a fair, reproducible, and extensible evaluation of language models. According to its authors \cite{evalHarness2024}, it standardizes the way LLMs are tested in a wide range of tasks, which simplifies the process of comparisons of results. The tool is widely used for evaluating model performance across tasks like question answering, classification, translation, etc.
 
-For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German, especially in zero-shot cross-lingual settings. UUsing the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models.
+For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German, especially in zero-shot cross-lingual settings. Using the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models.
 
-With the German capacities benchmark, we report on two evaluation metrics: Exact match (EM) and F1 score, following the conventions of the original SQuAD evaluation \cite{rajpurkar2016squad}. The Exact Match metric measures the percentage of predictions that match exactly the ground truth answers, without any difference in wording. It is a strict measure of correctness, which is particularly useful for tasks requiring high precision. The F1 score, on the other hand, is the harmonic mean of precision and recall \cite{v7labsScoreMachine}, calculated on the token level. Therefore, maximizing the F1 score implies simultaneously maximizing both precision and recall. Thus, the F1 score has become the choice of researchers for evaluating their models in conjunction with accuracy. It allows for partial matches, or in other words, the predicted answer that closely overlaps with the ground true. In our use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match. The details of F1 calculation is discussed in \textbf{Appendix A}.
+With the German capacities benchmark, we report on two evaluation metrics: Exact match (EM) and F1 score, following the conventions of the original SQuAD evaluation \cite{rajpurkar2016squad}. The Exact Match metric measures the percentage of predictions that match exactly the ground truth answers, without any difference in wording. It is a strict measure of correctness, which is particularly useful for tasks requiring high precision. The F1 score, on the other hand, is the harmonic mean of precision and recall \cite{v7labsScoreMachine}, calculated on the token level. Therefore, maximizing the F1 score implies simultaneously maximizing both precision and recall. Thus, the F1 score has become the choice of researchers for evaluating their models in conjunction with accuracy. It allows for partial matches, or in other words, the predicted answer that closely overlaps with the ground true. In our use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match. The details of the F1 score calculation are provided in \textbf{Appendix A}.
 
 \begin{table}[h!]
     \centering
@@ -55,9 +55,9 @@ With the German capacities benchmark, we report on two evaluation metrics: Exact
         & F1              & 0.0916         & $\pm$0.0034     \\
         Qwen2.5 (14B)         & EM              & 0.0000         & $\pm$0.0000     \\
         & F1              & 0.1420         & $\pm$0.0038     \\
-        \bottomrule
-        \label{tab:model_benchmark}
+        \bottomrule      
     \end{tabular}
+    \label{tab:model_benchmark}
     \caption{Benchmarking Results on \texttt{xquad\_de} (0-shot)}
 \end{table}
 
