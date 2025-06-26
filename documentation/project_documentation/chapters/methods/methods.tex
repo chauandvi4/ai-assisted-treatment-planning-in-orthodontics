@@ -94,9 +94,6 @@ In this project, we will provide 5 examples of input-output pairs (anamnesis - p
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
         \textit{Problemliste: ...}\\
-        \textbf{\textit{Beispiel 2}} \\
-        \textit{Anamnese: ...}\\
-        \textit{Problemliste: ...}\\
         \textbf{...} \\
         \textit{Erstelle jetzt die Problemliste für diese Anamnese:}
         \textit{Problemliste: ...}\\
@@ -115,20 +112,15 @@ In our implementation, the instruction-based prompts included five input-output 
 \begin{center}
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
 
-        \textit{\textbf{Instruktion}:
-            \begin{itemize}
-                \item  Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.
-                \item Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.
-                \item  Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.
-                \item    Medizinische/orthodontische Terminologie verwenden.
-                \item Nur die Rangliste ausgeben.
-            \end{itemize}
+        \textit{\textbf{Instruktion}: \\
+                Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+               Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+                Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+                Medizinische/orthodontische Terminologie verwenden.
+                Nur die Rangliste ausgeben.\\
         }
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
-        \textit{Problemliste: ...}\\
-        \textbf{\textit{Beispiel 2}} \\
-        \textit{Anamnese: ...}\\
         \textit{Problemliste: ...}\\
         \textbf{...} \\
         \textit{Erstelle jetzt die Problemliste für diese Anamnese:}
@@ -160,14 +152,13 @@ Combining role-based prompting with instruction-tuning-style prompts offers the 
 \begin{center}
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
-        \textbf{Instruktion:}
-        \begin{itemize}
-            \item Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.
-            \item Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.
-            \item Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.
-            \item Medizinische/orthodontische Terminologie verwenden.
-            \item Nur die Rangliste ausgeben.
-        \end{itemize}
+       \textit{\textbf{Instruktion}: \\
+      	Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+      	Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+      	Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+      	Medizinische/orthodontische Terminologie verwenden.
+      	Nur die Rangliste ausgeben.\\
+      	}
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
         \textit{Problemliste: ...} \\
