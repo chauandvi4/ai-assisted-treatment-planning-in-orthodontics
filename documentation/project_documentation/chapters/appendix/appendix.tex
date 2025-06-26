@@ -1,35 +1,39 @@
 \begin{appendix}
+
     \chapter*{Appendix}
     \section*{Appendix A - F1 Score Calculation}
-    
-To interpret the evaluation metrics used in our benchmark, it is important to understand how the F1 score is computed. The F1 score is a harmonic mean of precision and recall, two fundamental metrics derived from the confusion matrix. In binary classification, the confusion matrix consists of:
 
-\begin{itemize}
-    \item \textbf{True Positives (TP)}: Correctly predicted positives
-    \item \textbf{False Positives (FP)}: Incorrectly predicted positives
-    \item \textbf{False Negatives (FN)}: Missed actual positives
-\end{itemize}
+    To interpret the evaluation metrics used in our benchmark, it is important to understand how the F1 score is computed. The F1 score is a harmonic mean of precision and recall, two fundamental metrics derived from the confusion matrix. In binary classification, the confusion matrix consists of:
 
-From these components, precision and recall are defined as:
+    \begin{itemize}
+        \item \textbf{True Positives (TP)}: Correctly predicted positives
+        \item \textbf{False Positives (FP)}: Incorrectly predicted positives
+        \item \textbf{False Negatives (FN)}: Missed actual positives
+    \end{itemize}
 
-\[
-\text{Precision} = \frac{TP}{TP + FP}, \quad \text{Recall} = \frac{TP}{TP + FN}
-\]
+    From these components, precision and recall are defined as:
 
-The F1 score is then calculated as:
+    \[
+        \text{Precision} = \frac{TP}{TP + FP}, \quad \text{Recall} = \frac{TP}{TP + FN}
+    \]
 
-\[
-\text{F1 Score} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
-\]
+    The F1 score is then calculated as:
 
-This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure of a model’s performance, particularly in cases of class imbalance.
+    \[
+        \text{F1 Score} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+    \]
+
+    This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure of a model’s performance, particularly in cases of class imbalance.
+
+    \newpage
 
     \section*{Appendix B - Test results}
     \label{sec:test-results}
 
     \centering
 
-    \begin{table}[]
+    % Gemma results
+    \begin{table}[H]
         \begin{tabular}{|l|lllll|}
             \hline
             {\color[HTML]{000000} \textbf{Test run 1}} & \multicolumn{5}{c|}{gemma3 27b instruct} \\ \hline
@@ -50,12 +54,11 @@ This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure
             Avg       & \multicolumn{1}{l|}{0,828333333}                                          & \multicolumn{1}{l|}{0,820909091}                                          & \multicolumn{1}{l|}{0,825454545}                                          & \multicolumn{1}{l|}{0,827692308}      & 0,875833333 \\ \hline
         \end{tabular}
 
-        \caption{First run: google/gemma 27b it}
+        \caption{First test run: Test score for each engineering technique (gemma3 27b instruct)}
         \label{tab:first-gemma}
     \end{table}
 
-
-    \begin{table}[]
+    \begin{table}[H]
         \begin{tabular}{|l|lllll|}
             \hline
             {\color[HTML]{000000} \textbf{Test run 2}} & \multicolumn{5}{c|}{gemma3 27b instruct} \\ \hline
@@ -75,15 +78,11 @@ This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure
             13        & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,92}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,91}                                                 & 0,93        \\ \hline
             Avg       & \multicolumn{1}{l|}{0,840909091}                                          & \multicolumn{1}{l|}{0,860833333}                                          & \multicolumn{1}{l|}{0,856666667}                                          & \multicolumn{1}{l|}{0,864444444}                                          & 0,896153846 \\ \hline
         \end{tabular}
-        \caption{Second run: google/gemma 27b it}
+        \caption{Second test run: Test score for each engineering technique (gemma3 27b instruct)}
         \label{tab:second-gemma}
     \end{table}
 
-
-
-
-
-    \begin{table}[]
+    \begin{table}[H]
         \begin{tabular}{|l|lllll|}
             \hline
             {\color[HTML]{343434} \textbf{Test run 3}} & \multicolumn{5}{c|}{gemma3 27b instruct} \\ \hline
@@ -104,10 +103,87 @@ This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure
             Avg       & \multicolumn{1}{l|}{0,899230769} & \multicolumn{1}{l|}{0,903076923}      & \multicolumn{1}{l|}{0,904166667}    & \multicolumn{1}{l|}{0,870769231}      & 0,836666667                                          \\ \hline
         \end{tabular}
 
-        \caption{Third run: google/gemma 27b it}
-        \label{tab:third-google}
+        \caption{Third test run: Test score for each engineering technique (gemma3 27b instruct)}
+        \label{tab:third-gemma}
     \end{table}
- 
+
+    % Mistral Results
+    \begin{table}[H]
+        \begin{tabular}{|l|lllll|}
+            \hline
+            {\color[HTML]{000000} \textbf{Test run 1}} & \multicolumn{5}{c|}{mistral:latest} \\ \hline
+            Test Data & \multicolumn{1}{l|}{few shot}    & \multicolumn{1}{l|}{instruct tunning} & \multicolumn{1}{l|}{role prompting} & \multicolumn{1}{l|}{role instruction} & CoT         \\ \hline
+            1         & \multicolumn{1}{l|}{0,8}         & \multicolumn{1}{l|}{0,59}             & \multicolumn{1}{l|}{0,59}           & \multicolumn{1}{l|}{0,83}             & 0,73        \\ \hline
+            2         & \multicolumn{1}{l|}{0,65}        & \multicolumn{1}{l|}{0,64}             & \multicolumn{1}{l|}{0,79}           & \multicolumn{1}{l|}{0,55}             & 0,86        \\ \hline
+            3         & \multicolumn{1}{l|}{0,69}        & \multicolumn{1}{l|}{0,67}             & \multicolumn{1}{l|}{0,86}           & \multicolumn{1}{l|}{0,67}             & 0,7         \\ \hline
+            4         & \multicolumn{1}{l|}{0,72}        & \multicolumn{1}{l|}{0,35}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,69}             & 0,76        \\ \hline
+            5         & \multicolumn{1}{l|}{0,93}        & \multicolumn{1}{l|}{0,93}             & \multicolumn{1}{l|}{0,92}           & \multicolumn{1}{l|}{0,98}             & 0,9         \\ \hline
+            6         & \multicolumn{1}{l|}{0,9}         & \multicolumn{1}{l|}{0,86}             & \multicolumn{1}{l|}{0,88}           & \multicolumn{1}{l|}{0,9}              & 0,81        \\ \hline
+            7         & \multicolumn{1}{l|}{0,86}        & \multicolumn{1}{l|}{0,7}              & \multicolumn{1}{l|}{0,84}           & \multicolumn{1}{l|}{0,71}             & 0,75        \\ \hline
+            8         & \multicolumn{1}{l|}{0,81}        & \multicolumn{1}{l|}{0,86}             & \multicolumn{1}{l|}{0,84}           & \multicolumn{1}{l|}{0,86}             & 0,58        \\ \hline
+            9         & \multicolumn{1}{l|}{0,71}        & \multicolumn{1}{l|}{0,75}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,53}             & 0,46        \\ \hline
+            10        & \multicolumn{1}{l|}{0,47}        & \multicolumn{1}{l|}{0,68}             & \multicolumn{1}{l|}{0,79}           & \multicolumn{1}{l|}{0,7}              & 0,72        \\ \hline
+            11        & \multicolumn{1}{l|}{0,82}        & \multicolumn{1}{l|}{0,72}             & \multicolumn{1}{l|}{0,79}           & \multicolumn{1}{l|}{0,64}             & 0,55        \\ \hline
+            12        & \multicolumn{1}{l|}{0,86}        & \multicolumn{1}{l|}{0,83}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,92}             & 0,93        \\ \hline
+            13        & \multicolumn{1}{l|}{0,87}        & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,96}           & \multicolumn{1}{l|}{0,87}             & 0,95        \\ \hline
+            Avg       & \multicolumn{1}{l|}{0,776153846} & \multicolumn{1}{l|}{0,730769231}      & \multicolumn{1}{l|}{0,822307692}    & \multicolumn{1}{l|}{0,757692308}      & 0,746153846 \\ \hline
+        \end{tabular}
+        \caption{First test run: Test score for each engineering technique (mistral:latest)}
+        \label{tab:first-mistral}
+
+    \end{table}
+
+    \begin{table}[H]
+        \begin{tabular}{|l|lllll|}
+            \hline
+            {\color[HTML]{333333} \textbf{Test run 2}} & \multicolumn{5}{c|}{mistral:latest} \\ \hline
+            Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning}                                     & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction}                                     & CoT                                                  \\ \hline
+            1         & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,7}                                                  & \multicolumn{1}{l|}{0,72}                                                 & \multicolumn{1}{l|}{0,66}                                                 & 0,68                                                 \\ \hline
+            2         & \multicolumn{1}{l|}{0,61}                                                 & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,67}                                                 & \multicolumn{1}{l|}{0,65}                                                 & 0,69                                                 \\ \hline
+            3         & \multicolumn{1}{l|}{0,89}                                                 & \multicolumn{1}{l|}{0,56}                                                 & \multicolumn{1}{l|}{0,9}                                                  & \multicolumn{1}{l|}{0,71}                                                 & 0,58                                                 \\ \hline
+            4         & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,63}                                                 & \multicolumn{1}{l|}{0,65}                                                 & \multicolumn{1}{l|}{0,79}                                                 & 0,48                                                 \\ \hline
+            5         & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,76}                                                 & \multicolumn{1}{l|}{0,78}                                                 & 0,96                                                 \\ \hline
+            6         & \multicolumn{1}{l|}{0,8}                                                  & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,71}                                                 & \multicolumn{1}{l|}{0,55}                                                 & 0,81                                                 \\ \hline
+            7         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,58                                                 \\ \hline
+            8         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,64                                                 \\ \hline
+            9         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,67}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error} \\ \hline
+            10        & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,61}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,58                                                 \\ \hline
+            11        & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,56}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,74                                                 \\ \hline
+            12        & \multicolumn{1}{l|}{0,59}                                                 & \multicolumn{1}{l|}{0,94}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,85                                                 \\ \hline
+            13        & \multicolumn{1}{l|}{0,86}                                                 & \multicolumn{1}{l|}{0,58}                                                 & \multicolumn{1}{l|}{0,6}                                                  & \multicolumn{1}{l|}{0,9}                                                  & 0,82                                                 \\ \hline
+            Avg       & \multicolumn{1}{l|}{0,726666667}                                          & \multicolumn{1}{l|}{0,691}                                                & \multicolumn{1}{l|}{0,689090909}                                          & \multicolumn{1}{l|}{0,72}                                                 & 0,700833333                                          \\ \hline
+        \end{tabular}
+        \caption{Second test run: Test score for each engineering technique (mistral:latest)}
+        \label{tab:second-mistral}
+
+    \end{table}
+
+    \begin{table}[H]
+        \begin{tabular}{|l|lllll|}
+            \hline
+            {\color[HTML]{333333} \textbf{Test run 3}} & \multicolumn{5}{c|}{mistral:latest} \\ \hline
+            Test Data & \multicolumn{1}{l|}{few shot} & \multicolumn{1}{l|}{instruct tunning} & \multicolumn{1}{l|}{role prompting} & \multicolumn{1}{l|}{role instruction} & CoT         \\ \hline
+            1         & \multicolumn{1}{l|}{0,82}     & \multicolumn{1}{l|}{0,67}             & \multicolumn{1}{l|}{0,78}           & \multicolumn{1}{l|}{0,7}              & 0,84        \\ \hline
+            2         & \multicolumn{1}{l|}{0,79}     & \multicolumn{1}{l|}{0,63}             & \multicolumn{1}{l|}{0,8}            & \multicolumn{1}{l|}{0,8}              & 0,85        \\ \hline
+            3         & \multicolumn{1}{l|}{0,75}     & \multicolumn{1}{l|}{0,77}             & \multicolumn{1}{l|}{0,75}           & \multicolumn{1}{l|}{0,76}             & 0,7         \\ \hline
+            4         & \multicolumn{1}{l|}{0,81}     & \multicolumn{1}{l|}{0,78}             & \multicolumn{1}{l|}{0,41}           & \multicolumn{1}{l|}{0,72}             & 0,61        \\ \hline
+            5         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,81}           & \multicolumn{1}{l|}{0,9}              & 0,95        \\ \hline
+            6         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,95}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,92}             & 0,9         \\ \hline
+            7         & \multicolumn{1}{l|}{0,83}     & \multicolumn{1}{l|}{0,67}             & \multicolumn{1}{l|}{0,83}           & \multicolumn{1}{l|}{0,59}             & 0,93        \\ \hline
+            8         & \multicolumn{1}{l|}{0,78}     & \multicolumn{1}{l|}{0,76}             & \multicolumn{1}{l|}{0,67}           & \multicolumn{1}{l|}{0,74}             & 0,85        \\ \hline
+            9         & \multicolumn{1}{l|}{0,79}     & \multicolumn{1}{l|}{0,78}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,67}             & 0,77        \\ \hline
+            10        & \multicolumn{1}{l|}{0,67}     & \multicolumn{1}{l|}{0,68}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,61}             & 0,84        \\ \hline
+            11        & \multicolumn{1}{l|}{0,71}     & \multicolumn{1}{l|}{0,43}             & \multicolumn{1}{l|}{0,66}           & \multicolumn{1}{l|}{0,44}             & 0,63        \\ \hline
+            12        & \multicolumn{1}{l|}{0,83}     & \multicolumn{1}{l|}{0,88}             & \multicolumn{1}{l|}{0,9}            & \multicolumn{1}{l|}{0,96}             & 0,93        \\ \hline
+            13        & \multicolumn{1}{l|}{0,95}     & \multicolumn{1}{l|}{0,95}             & \multicolumn{1}{l|}{0,94}           & \multicolumn{1}{l|}{0,95}             & 0,96        \\ \hline
+            Avg       & \multicolumn{1}{l|}{0,81}     & \multicolumn{1}{l|}{0,759230769}      & \multicolumn{1}{l|}{0,767692308}    & \multicolumn{1}{l|}{0,750769231}      & 0,827692308 \\ \hline
+        \end{tabular}
+        \caption{Third test run: Test score for each engineering technique (mistral:latest)}
+        \label{tab:third-mistral}
+
+    \end{table}
+
+
 \end{appendix}
 
 
