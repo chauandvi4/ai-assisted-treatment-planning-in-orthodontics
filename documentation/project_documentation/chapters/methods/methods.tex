@@ -198,14 +198,16 @@ For this prompt technique, the role-based identity framing (as an expert orthodo
 \subsection{High level Chain-of-thoughts}
 \label{subsec:high-level-chain-of-thoughts}
 
-Chain-of-thought (CoT) prompting is a method designed to include intermediate reasoning steps that lead to a final output.
-It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning \cite{Wei2022Chain}.
+CoT prompting is a method designed to include intermediate reasoning steps that lead to a final output.
+It enables LLMs to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning \cite{Wei2022Chain}.
 
-Sufficiently large language models can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
+Sufficiently, LLMs can generate chains of thought if demonstrations of CoT reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}.
+This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
 
-In the project context, generating a problem list from orthodontic anamneses also involves various domain-specific reasoning steps, such as identifying clinical information, interpreting their meaning, and mapping them to medical terminology. Therefore, CoT prompting is theoretically best suited for this task.
+In the project context, generating a problem list from orthodontic anamneses also involves various domain-specific reasoning steps, such as identifying clinical information, interpreting their meaning, and mapping them to medical terminology.
+Therefore, CoT prompting is theoretically best suited for this task.
 
-However, Chain-of-Thought prompting requires access to valid logical reasoning that reveals how the ground truth was constructed.
+However, CoT prompting requires access to valid logical reasoning that reveals how the ground truth was constructed.
 In the dataset, due to limited documentation on how the orthodontic specialists derived the original problem lists, we could not create precise reasoning chains.
 
 As a result, only high-level CoT prompts were conducted.
@@ -248,7 +250,7 @@ The test score is rounded to the third digit.
 
 G-Eval is a framework developed by researchers at Microsoft for the evaluation of texts generated via natural language generation.
 The focus of G-Eval is to enhance the human-like characteristics of the evaluation process, as traditional metrics such as BLEU and ROUGE have demonstrated deficiencies in this area.
-The evaluation of the quality of these texts is achieved through the integration of LLMs with a chain-of-thoughts (CoT) prompt engineering strategy.
+The evaluation of the quality of these texts is achieved through the integration of LLMs with a CoT prompt engineering strategy.
 
 In the beginning it is generating a CoT by giving the evaluation criteria to a LLM. This is also mentioned as ``Auto CoT''.
 This generated CoT is then used to evaluate the metrics of the given input.
@@ -274,5 +276,6 @@ This is achieved by first generating the embeddings and subsequently calculating
 The e5-mistral-7b-instruct was selected as the optimal embedding model due to its superior performance in the MTEB leaderboard for German embedding models. \cite{HugginfaceMteb2025}
 
 For the tests, the output is compared to the ground truth and the input file per topic.
+This is done to test the semantic similarity of the output to the input and ground truth.
 
 
