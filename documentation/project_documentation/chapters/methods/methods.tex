@@ -29,9 +29,9 @@ The goal of the selections is to cover as many LLMs as possible and evaluate its
 
 We used LM Evaluation Harness to benchmark these models with the \texttt{xquad\_de} dataset. LM Evaluation Harness is an open source framework designed for a fair, reproducible, and extensible evaluation of language models. According to its authors \cite{evalHarness2024}, it standardizes the way LLMs are tested in a wide range of tasks, such as question answering, classification, translation, etc.
 
-For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German, especially in zero-shot cross-lingual settings. Using the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models.
+For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German with zero-shot prompt. Using the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models.
 
-With the German capacities benchmark, we report on two evaluation metrics: Exact match (EM) and F1 score, following the conventions of the original SQuAD evaluation \cite{rajpurkar2016squad}. The Exact Match metric measures the percentage of predictions that match exactly the ground truth answers, without any difference in wording. It is a strict measure of correctness, which is particularly useful for tasks requiring high precision. The F1 score, on the other hand, is the harmonic mean of precision and recall \cite{v7labsScoreMachine}, calculated on the token level. Therefore, maximizing the F1 score implies simultaneously maximizing both precision and recall. Thus, the F1 score has become the choice of researchers for evaluating their models in conjunction with accuracy. It allows for partial matches, or in other words, the predicted answer that closely overlaps with the ground true. In our use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match. The details of the F1 score calculation are provided in \textbf{Appendix A}.
+With the German capacities benchmark, we receive results of two evaluation metrics: Exact match (EM) and F1 score \cite{rajpurkar2016squad}. The Exact Match metric measures the percentage of predictions that match exactly the ground truth answers, without any difference in wording. It is a strict measure of correctness, which is particularly useful for tasks requiring high precision. The F1 score, on the other hand, is the harmonic mean of precision and recall \cite{v7labsScoreMachine}, calculated on the token level. Therefore, having a high F1 score implies simultaneously maximizing both precision and recall. This metric allows for partial matches, or in other words, predicted answers that closely overlap with the ground truth. In our use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match. The details of F1 score calculation are provided in \textbf{Appendix A}.
 
 \begin{table}[h!]
     \centering
@@ -57,17 +57,12 @@ With the German capacities benchmark, we report on two evaluation metrics: Exact
     \caption{Benchmarking Results on \texttt{xquad\_de} (0-shot)}
 \end{table}
 
-Based on the benchmark results (Table \ref{tab:model_benchmark}), the three models that performed the best in terms of the F1 score in the German text were \textbf{Mistral}, \textbf{LLaMA3} and \textbf{Gemma 2}. These models demonstrated stronger comprehension capabilities in the German language, which is essential for our project's target goal. With this zero-shot language benchmarking step, we were able to make a well-informed selection of models suitable for the next testing steps.
-
-To evaluate how well each LLM performs, we used a tool called Promptfoo \cite{Promptfoo2025}. 
-This framework allows us to define test cases and run them across different models and prompts.
-More specifically, it can automate the process of switching between models to compare their performance on the same task, streamline the prompting process and identify which technique can lead to the most accurate and relevant results.
-
+Based on the benchmark results (Table \ref{tab:model_benchmark}), three models that performed the best in terms of the F1 score in the German text were \textbf{Mistral}, \textbf{LLaMA3} and \textbf{Gemma 2}. These models demonstrated stronger comprehension capabilities in the German language, which is essential for our project's target goal. With this benchmarking step, we were able to make a well-informed selection of models for the next testing steps.
 
 \section{Prompt framework}
 \label{sec:prompt_framework}
 
-To evaluate the effectiveness of the three selected models (LLaMA3, Mistral, and Gemma 2) in generating problem lists from orthodontic anamneses, we used \texttt{Promptfoo}. This framework is an open-source designed for evaluating and improving LLM outputs through prompts. It can automate the process of testing different models simultaneously and compare their performance on the same task, allowing us to identify which technique can lead to the most accurate and relevant results. More specifically, Promptfoo offers structured, test-driven evaluation of language model by allowing custom prompt templates, test cases, and scoring metrics. Evaluations can be performed via a command-line interface (CLI), or through its web-based viewer \cite{Promptfoo2025}.
+To evaluate the effectiveness of the three selected models (LLaMA3, Mistral, and Gemma 2) in generating problem lists from orthodontic anamneses, we used \texttt{Promptfoo}. This framework is an open-source designed for evaluating and improving LLM outputs through prompts. It can automate the process of testing different models simultaneously and compare their performance on the same task, allowing us to identify which technique can lead to the most accurate and relevant results. Accoriding to its authors, Promptfoo offers structured, test-driven evaluation of language model by allowing custom prompt templates, test cases, and scoring metrics. Evaluations can be performed via a command-line interface (CLI), or through its web-based viewer \cite{Promptfoo2025}.
 
 
 \section{Data Loading}
@@ -75,11 +70,9 @@ To evaluate the effectiveness of the three selected models (LLaMA3, Mistral, and
 
 The input dataset in our research are the anamneses in Microsoft Word (.docx) format. Each anamnesis contains a table of the medical history of the patients and a problem list generated by the professional physicians.  These problem lists are the lists of problems ranked according to clinical criticality and will serve as the ground truth for our test. 
 
-Given that our input data are in tabular form, it can be difficult for LLMs to read and understand. We leveraged the principle that Markdown file types can ease the reading and understanding tasks of the LLMs by eliminating the need for optical character recognition and page element understanding \cite{navapbc2024}. Thus we decided to extract the original anamnesis Word files into Markdown to increase LLMs readabilities. 
+Given that our input data are in tabular form, it can be difficult for LLMs to read and understand. Markdown file types can ease the reading and understanding tasks for LLMs by eliminating the need for optical character recognition and page element understanding \cite{navapbc2024}. Therefore, we decided to extract the original anamnesis Word files into Markdown to increase LLMs readabilities. 
 
 We have implemented a Python script to extract the original anamnesis Word files into Markdown file. In these scripts, we have also neglecting the doctors generated problem list. This separation is essential to our experimental design, as the LLMs will be given these anamnesis and asked to generate the problem list on their own. 
-
-This pre-processing procedure ensure that LLMs are input an "AI readable" content and also evaluate the abilities of independently identify and prioritize the patient problems of the LLMs. 
 
 \section{Prompting techniques}
 \label{sec:prompt_technique}
