@@ -27,7 +27,7 @@ The goal of the selections is to cover as many LLMs as possible and evaluate its
     \label{tab:model_selection}
 \end{table}
 
-We used LM Evaluation Harness to benchmark these models with the \texttt{xquad\_de} dataset. LM Evaluation Harness is an open source framework designed for a fair, reproducible, and extensible evaluation of language models. According to its authors \cite{evalHarness2024}, it standardizes the way LLMs are tested in a wide range of tasks, which simplifies the process of comparisons of results. The tool is widely used for evaluating model performance across tasks like question answering, classification, translation, etc.
+We used LM Evaluation Harness to benchmark these models with the \texttt{xquad\_de} dataset. LM Evaluation Harness is an open source framework designed for a fair, reproducible, and extensible evaluation of language models. According to its authors \cite{evalHarness2024}, it standardizes the way LLMs are tested in a wide range of tasks, such as question answering, classification, translation, etc.
 
 For the dataset, we used XQuAD (cross-lingual Question Answering Dataset) \cite{Artetxe2019-qm}, which is designed to evaluate language models in a multilingual context. It extends the original SQuAD v1.1 dataset by translating 240 paragraphs and 1,190 question-answer pairs into ten different languages, including German. This makes it a suitable benchmark for assessing how well models perform in German, especially in zero-shot cross-lingual settings. Using the German version of XQuAD, we can directly test the models' understanding and reasoning abilities in the German language. Table \ref{tab:model_benchmark} demonstrates the results of the German capacities of the benchmark models.
 
