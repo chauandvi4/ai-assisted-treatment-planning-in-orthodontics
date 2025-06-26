@@ -13,52 +13,22 @@ prompts:
   - file://prompts/instructionTunningPrompting.js
   - file://prompts/rolePrompting.js
   - file://prompts/roleInstructionPrompting.js
+  - file://prompts/CoT.js
 
 
 providers:
   - id: litellm:stackit_gemma-3-27b
     config:
       apiBaseUrl: https://llm.hiqs.de
-  #  - id: https
-  #    config:
-  #      method: POST
-  #      url: 'https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1/chat/completions'
-  #      headers:
-  #        'Content-Type': 'application/json'
-  #        'Authorization': 'Bearer {{env.STACKIT_API_KEY}}'
-  #      body:
-  #        messages: '{{messages | dump}}'
-  #        model: 'google/gemma-3-27b-it'
-  #      transformResponse: 'json.choices[0].message.content' # extract the "content" field from the response
-  #  - id: litellm:stackit_gemma-3-27b
-  #    config:
-  #      apiBaseUrl: https://llm.hiqs.de
-
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - deepseek-v2:latest'
-  #    config:
-  #      model: "deepseek-v2:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - mistral:latest'
-  #    config:
-  #      model: "mistral:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - llama3:latest'
-  #    config:
-  #      model: "llama3:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - openchat:latest'
-  #    config:
-  #      model: "openchat:latest"
-  #  - id: 'file://provider.py'
-  #    label: 'HHN - phi3.5:latest'
-  #    config:
-  #      model: "phi3.5:latest"
-#  - id: 'file://provider.py'
-#    label: 'HHN - qwen2.5:14b'
-#    config:
-#      model: "qwen2.5:14b"
-
+  - id: 'file://provider.py'
+    label: 'HHN - mistral:latest'
+    config:
+      model: "mistral:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - llama3:latest'
+    config:
+      model: "llama3:latest"
+      
 defaultTest:
   options:
     provider:

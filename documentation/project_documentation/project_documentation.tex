@@ -6,51 +6,49 @@
 %  Copyright (c) 2020 . All rights reserved.
 %
 \documentclass[12pt,toc=bib,toc=listof]{scrreprt}
-
-% Language and encoding
-\usepackage[english]{babel} 
+\usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-
-% Math, layout, and formatting
-\usepackage{amsmath}
 \usepackage{setspace}
-\usepackage[margin=1in]{geometry}
-\usepackage{float}
-\usepackage{enumitem}
+\usepackage[margin=0.25in]{geometry}
 \usepackage{booktabs}
 \usepackage{tcolorbox}
-\usepackage{multirow}
-\usepackage{multicol}
-\usepackage{array}
-\usepackage[table,xcdraw]{xcolor}
 \usepackage{hhline}
+\usepackage{appendix}
+\usepackage[table,xcdraw]{xcolor}
 
-% Graphics and plots
-\usepackage{graphicx}
+
 \usepackage{pgfplots}
 \pgfplotsset{width=10cm,compat=1.9}
 
-%\usepgfplotslibrary{external}
-%\tikzexternalize
+% We will externalize the figures
+\usepgfplotslibrary{external}
+\tikzexternalize
 
-% Hyperlinks
+
 \usepackage{hyperref}
 \hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    citecolor=black,
-    filecolor=black,
-    urlcolor=blue
+    ,colorlinks=true
+    ,linkcolor=black
+    ,citecolor=blue
+    ,filecolor=blue
+    ,urlcolor=blue
 }
-\usepackage{doi}
 
-% Bibliography
-\usepackage[style=ieee,url=true,doi=true,sorting=nyt]{biblatex}
-\addbibresource{references.bib}
+% Subject related values (need updating)
+\newcommand{\hhnsubject}{SEM, Deep Learning}
+\newcommand{\hhnsubjectnum}{172371}
+\newcommand{\hhnlecturer}{Ruben Nuredini, Ph.D}
+% Student related values (need to be updated)
+\newcommand{\reprttopic}{AI-Assisted Treatment Planning in Orthodontics}
+\newcommand{\bibliostyle}{plain}
+\newcommand{\bibliofilename}{references}
 
-% Page style
+\usepackage{ifpdf}
+\usepackage{graphicx}
+
+
 \usepackage[headsepline]{scrlayer-scrpage}
 \usepackage{blindtext}
 \pagestyle{scrheadings}
@@ -60,13 +58,7 @@
 \renewcommand*{\chapterpagestyle}{scrheadings}
 \renewcommand*{\chapterheadstartvskip}{}
 
-% Metadata
-\newcommand{\hhnsubject}{SEM, Deep Learning}
-\newcommand{\hhnsubjectnum}{172371}
-\newcommand{\hhnlecturer}{Ruben Nuredini, Ph.D}
-\newcommand{\reprttopic}{AI-Assisted Treatment Planning in Orthodontics}
-
-% Title page
+% title page definition (begin)
 \titlehead{\flushright\includegraphics{graphics/hhn_en.png}}
 \subject{{\hhnsubject{} (\hhnsubjectnum{})}}
 \title{\reprttopic}
@@ -75,19 +67,23 @@
     \href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
     \href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
 }
+%% Never set date to a specific value
 \publishers{Submitted to \hhnlecturer}
+% title page definition (end)
 
 \begin{document}
     \pagenumbering{arabic}
     \selectlanguage{english}
     \maketitle
     \newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
+    \addappheadtotoc
     \tableofcontents
     \addchap{List of Abbreviations} % (fold)
     \label{sec:listofabbrv}
 
     \begin{description}
-        \item[LLMs:] Large language models \end{description}
+        \item[LLMs:] Large Language Models
+    \end{description}
     % chapter listofabbrv (end)
 
     % Deactivated for now
@@ -96,6 +92,8 @@
 
     \onehalfspacing
 
+
+
     \input{./chapters/introduction/introduction}
 
     \input{./chapters/methods/methods}
@@ -103,12 +101,14 @@
     \input{./chapters/results/results}
 
     \input{./chapters/discussion/discussion}
-    
+
     % chapter conclusion (end)
 
-    \def\bibname{References}
-	\label{sec:references}
-    \printbibliography
+    \newcommand{\bibname}{References}
+    \label{sec:references}
+    \cleardoublepage
+    \bibliographystyle{\bibliostyle}
+    \bibliography{\bibliofilename}
 
     \input{./chapters/appendix/appendix}
 
