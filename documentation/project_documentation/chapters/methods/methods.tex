@@ -13,14 +13,14 @@ The goal of the selections is to cover as many LLMs as possible and evaluate its
     \centering
     \begin{tabular}{l p{12cm}}
         \toprule
-        \textbf{Model}        & \textbf{Reason for Selection}                                                                                                                                                                                                \\
+        \textbf{Model}        & \textbf{Reason for Selection}                                                                                                                                                                                    \\
         \midrule
-        LLaMA3:latest (8.0B)  & Used as a reference model to compare with the fine-tuned models.                                                                                                                                                            \\
-        Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast inference and long-context handling. \cite{jiang2023mistral7b}                                                           \\
-        Gemma 2 (27B)         & A transformer model with interleaved local-global and grouped-query attention for long-context handling. \cite{gemmateam2024gemma2improvingopen}    \\
-        Phi3.5:latest (3.8B)  & A lightweight open model with a 128K context window, optimized for reasoning, instruction following, and long-context tasks.\cite{Phi2024}                                                                                   \\
-        Qwen2.5 (14B)         & Offering performance across tasks like reasoning, coding, and alignment. \cite{Qwen2024-oe}                                                                                                                                  \\
-        Mixtral 8 (22B)       & A MoE model that offers multilingual understanding, math reasoning, code generation, function calling, and constrained output, and strong performance on large document tasks. \cite{promptingguideMixtral8x22B}\\
+        LLaMA3:latest (8.0B)  & Used as a reference model to compare with the fine-tuned models.                                                                                                                                                 \\
+        Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast inference and long-context handling. \cite{jiang2023mistral7b}                                                                 \\
+        Gemma 2 (27B)         & A transformer model with interleaved local-global and grouped-query attention for long-context handling. \cite{gemmateam2024gemma2improvingopen}                                                                 \\
+        Phi3.5:latest (3.8B)  & A lightweight open model with a 128K context window, optimized for reasoning, instruction following, and long-context tasks.\cite{Phi2024}                                                                       \\
+        Qwen2.5 (14B)         & Offering performance across tasks like reasoning, coding, and alignment. \cite{Qwen2024-oe}                                                                                                                      \\
+        Mixtral 8 (22B)       & A MoE model that offers multilingual understanding, math reasoning, code generation, function calling, and constrained output, and strong performance on large document tasks. \cite{promptingguideMixtral8x22B} \\
         \bottomrule
     \end{tabular}
     \caption{Selected LLMs and reasons for inclusion in the benchmark evaluation.}
@@ -51,13 +51,14 @@ With the German capacities benchmark, we receive results of two evaluation metri
         & F1              & 0.0916         & $\pm$0.0034     \\
         Qwen2.5 (14B)         & EM              & 0.0000         & $\pm$0.0000     \\
         & F1              & 0.1420         & $\pm$0.0038     \\
-        \bottomrule      
+        \bottomrule
     \end{tabular}
     \label{tab:model_benchmark}
     \caption{Benchmarking Results on \texttt{xquad\_de} (0-shot)}
 \end{table}
 
 Based on the benchmark results (Table \ref{tab:model_benchmark}), three models that performed the best in terms of the F1 score in the German text were \textbf{Mistral}, \textbf{LLaMA3} and \textbf{Gemma 2}. These models demonstrated stronger comprehension capabilities in the German language, which is essential for our project's target goal. With this benchmarking step, we were able to make a well-informed selection of models for the next testing steps.
+
 
 \section{Prompt framework}
 \label{sec:prompt_framework}
@@ -68,11 +69,12 @@ To evaluate the effectiveness of the three selected models (LLaMA3, Mistral, and
 \section{Data Loading}
 \label{sec:load_data}
 
-The input dataset in our research are the anamneses in Microsoft Word (.docx) format. Each anamnesis contains a table of the medical history of the patients and a problem list generated by the professional physicians.  These problem lists are the lists of problems ranked according to clinical criticality and will serve as the ground truth for the test. 
+The input dataset in our research are the anamneses in Microsoft Word (.docx) format. Each anamnesis contains a table of the medical history of the patients and a problem list generated by the professional physicians. These problem lists are the lists of problems ranked according to clinical criticality and will serve as the ground truth for the test.
 
-Given that the input data is in tabular form, it can be difficult for LLMs to interpret. Converting the data to Markdown format can improve readability and understanding for LLMs by removing the need for optical character recognition and complex page element parsing  \cite{navapbc2024}. Therefore, it was decided to extract the original anamnesis Word files into Markdown to increase LLMs readabilities. 
+Given that the input data is in tabular form, it can be difficult for LLMs to interpret. Converting the data to Markdown format can improve readability and understanding for LLMs by removing the need for optical character recognition and complex page element parsing  \cite{navapbc2024}. Therefore, it was decided to extract the original anamnesis Word files into Markdown to increase LLMs readabilities.
 
-A Python script was implemented to extract the original anamnesis Word files into Markdown format. In this process, the problem lists generated by doctors were intentionally excluded. This separation is essential to the experimental design, as the LLMs will be given these anamnesis and asked to generate the problem list on their own. 
+A Python script was implemented to extract the original anamnesis Word files into Markdown format. In this process, the problem lists generated by doctors were intentionally excluded. This separation is essential to the experimental design, as the LLMs will be given these anamnesis and asked to generate the problem list on their own.
+
 
 \section{Prompting techniques}
 \label{sec:prompt_technique}
@@ -85,7 +87,7 @@ Few-shot prompting \cite{FewShot2024}\xspace is a technique that provides demons
 
 Few-shot prompting offers two main benefits: it greatly reduces the need for large amounts of task-specific data, and it lowers the risk of a model learning a very narrow or biased view from fine-tuning on a limited dataset.
 
-However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data \cite{FewShot2024}. 
+However, its main drawback is that performance typically falls short of fine-tuned models, as the model generally relies on a broad pretraining dataset but have to quickly adapt to a new task with minimal additional data \cite{FewShot2024}.
 
 This project will provide 5 examples of input-output pairs (anamnesis - problem list) before giving the model a new anamnesis case. Here is the few-shot prompting format that was used:
 
@@ -106,7 +108,7 @@ This project will provide 5 examples of input-output pairs (anamnesis - problem 
 \label{sec:instruction_tunning}
 Instruction tuning style prompts \cite{MetaPrompt2024} is prompting technique that prioritizes the format and pattern of problems and solutions over specific content.
 
-Meta-prompting and few-shot prompting have some differences. Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes \cite{Zhang2023}. 
+Meta-prompting and few-shot prompting have some differences. Meta prompting focuses on a more structure-oriented approach as opposed to a content-driven approach which few-shot prompting emphasizes \cite{Zhang2023}.
 
 In the implementation, the instruction-based prompts included five input-output demonstrations (few-shot examples) in addition to the explicit task instructions. These examples provide contextual grounding which can help the model perform better in a specific clinical domain.
 
@@ -114,11 +116,11 @@ In the implementation, the instruction-based prompts included five input-output 
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
 
         \textit{\textbf{Instruktion}: \\
-                Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
-               Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
-                Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
-                Medizinische/orthodontische Terminologie verwenden.
-                Nur die Rangliste ausgeben.\\
+        Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+        Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+        Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+        Medizinische/orthodontische Terminologie verwenden.
+        Nur die Rangliste ausgeben.\\
         }
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
@@ -153,13 +155,13 @@ Combining role-based prompting with instruction-tuning-style prompts offers the 
 \begin{center}
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
-       \textit{\textbf{Instruktion}: \\
-      	Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
-      	Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
-      	Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
-      	Medizinische/orthodontische Terminologie verwenden.
-      	Nur die Rangliste ausgeben.\\
-      	}
+        \textit{\textbf{Instruktion}: \\
+        Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+        Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+        Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+        Medizinische/orthodontische Terminologie verwenden.
+        Nur die Rangliste ausgeben.\\
+        }
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
         \textit{Problemliste: ...} \\
@@ -173,25 +175,25 @@ Combining role-based prompting with instruction-tuning-style prompts offers the 
 \subsection{High level Chain-of-thoughts}
 \label{subsec:high-level-chain-of-thoughts}
 
-Chain-of-thought (CoT) prompting is a method designed to include intermediate reasoning steps that lead to a final output. It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning  \cite{Wei2022Chain}.
+CoT prompting is a method designed to include intermediate reasoning steps that lead to a final output. It enables large language models to tackle reasoning-intensive tasks, such as complex arithmetic, commonsense, and symbolic reasoning  \cite{Wei2022Chain}.
 
-Sufficiently LLMs can generate chains of thought if demonstrations of chain-of-thought reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
+Sufficiently LLMs can generate chains of thought if demonstrations of CoT reasoning are provided in the exemplars for few-shot prompting \cite{Wei2022Chain}. This means CoT prompting technique encourages the model to perform step-by-step analysis, breaking down complex task into smaller units before reaching the final answer.
 
 In the project's context, generating a problem list from orthodontic anamneses also involves various domain-specific reasoning steps, such as identifying clinical information, interpreting their meaning, and mapping them to medical terminology. Therefore, CoT prompting is theoretically best suited for this task.
 
-However, Chain-of-Thought prompting requires access to valid logical reasoning that reveals how the ground truth was constructed. In our dataset, due to limited documentation on how the orthodontic specialists derived the original problem lists, we could not create precise reasoning chains.
+However, CoT prompting requires access to valid logical reasoning that reveals how the ground truth was constructed. In our dataset, due to limited documentation on how the orthodontic specialists derived the original problem lists, we could not create precise reasoning chains.
 
 As a result, only high-level CoT prompts were conducted. These guide the model to analyze each part of the anamnesis step by step but do not explicitly tell the exact expert reasoning process. This approach maintains some of the benefits of CoT even with a limitation on the dataset.
 
 \begin{center}
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=\textwidth, boxrule=1pt, arc=0mm]
         \textit{Analysiere die Anamnese Schritt für Schritt.} \\
-        \textit{Für jeden Abschnitt: 
-        \begin{enumerate}
-            \item Gib eine kurze Zusammenfassung des Befunds.
-            \item Prüfe, ob er auf ein kieferorthopädisch relevantes Problem hindeutet.
-            \item Wenn ja, beschreibe das Problem klar und spezifisch.
-        \end{enumerate}}
+        \textit{Für jeden Abschnitt:
+            \begin{enumerate}
+                \item Gib eine kurze Zusammenfassung des Befunds.
+                \item Prüfe, ob er auf ein kieferorthopädisch relevantes Problem hindeutet.
+                \item Wenn ja, beschreibe das Problem klar und spezifisch.
+            \end{enumerate}}
         \textit{Wiederhole dies für alle Abschnitte und gib am Ende eine vollständige Problemliste aus.} \\
         \textbf{\textit{Beispiel 1:}} \\
         \textit{Anamnese: ...} \\
@@ -202,6 +204,7 @@ As a result, only high-level CoT prompts were conducted. These guide the model t
         \textit{Die Antwort muss auf Deutsch formuliert sein.}
     \end{tcolorbox}
 \end{center}
+
 
 \section{Metrics}
 \label{sec:metrics}
@@ -243,4 +246,4 @@ This is achieved by first generating the embeddings and subsequently calculating
 
 The e5-mistral-7b-instruct was selected as the optimal embedding model due to its superior performance in the MTEB leaderboard for German embedding models \cite{HugginfaceMteb2025}.
 
-For the tests, the output is compared to the ground truth and the input file per topic ensure that the generated content remains relevant and  does not omit or distort critical information.
+For the tests, the output is compared to the ground truth and the input file per topic ensure that the generated content remains relevant and does not omit or distort critical information.
