@@ -5,13 +5,9 @@
 \section{LLMs selections}
 \label{sec:llms-selections}
 
-In order to facilitate a comparative analysis of performance across a range of models, a selection was made of the latest versions of all available LLMs, with the additional stipulation that these were to be free of cost.
-Examples of such LLMs include those provided by Hochschule Heilbronn.
-The goal of the selections is to cover as many LLMs as possible and evaluate its up-to-date performance.\\
+In order to facilitate a comparative analysis of performance across a range of models, a selection was made of the latest versions of all available LLMs, with the additional stipulation that these were to be free of cost. Examples of such LLMs include those provided by Hochschule Heilbronn.
 
-% Explain how we selected those models e.g. language benchmarking
-
-Here are the models we selected:
+The goal of the selections is to cover as many LLMs as possible and evaluate its up-to-date performance. Here are the models we selected:
 
 \begin{table}[h!]
     \centering
@@ -20,11 +16,11 @@ Here are the models we selected:
         \textbf{Model}        & \textbf{Reason for Selection}                                                                                                                                                                                                \\
         \midrule
         LLaMA3:latest (8.0B)  & Used as a reference model to compare with the fine-tuned models.                                                                                                                                                            \\
-        Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast, memory-efficient inference and long-context handling. \cite{jiang2023mistral7b}                                                           \\
-        Gemma 2 (27B)         & A open-weight Transformer model with interleaved local-global and grouped-query attention for long-context handling, outperforming peers in its class and rivaling larger models. \cite{gemmateam2024gemma2improvingopen}    \\
+        Mistral:latest (7.2B) & An language model using grouped-query and sliding window attention to enable fast inference and long-context handling. \cite{jiang2023mistral7b}                                                           \\
+        Gemma 2 (27B)         & A transformer model with interleaved local-global and grouped-query attention for long-context handling. \cite{gemmateam2024gemma2improvingopen}    \\
         Phi3.5:latest (3.8B)  & A lightweight open model with a 128K context window, optimized for reasoning, instruction following, and long-context tasks.\cite{Phi2024}                                                                                   \\
         Qwen2.5 (14B)         & Offering performance across tasks like reasoning, coding, and alignment. \cite{Qwen2024-oe}                                                                                                                                  \\
-        Mixtral 8 (22B)       & A cost-efficient sparse MoE model with 64K context, excelling in multilingual understanding, math reasoning, code generation, function calling, and constrained output, enabling strong performance on large document tasks. \\
+        Mixtral 8 (22B)       & A MoE model that offers multilingual understanding, math reasoning, code generation, function calling, and constrained output, and strong performance on large document tasks. \cite{promptingguideMixtral8x22B}\\
         \bottomrule
     \end{tabular}
     \caption{Selected LLMs and reasons for inclusion in the benchmark evaluation.}
