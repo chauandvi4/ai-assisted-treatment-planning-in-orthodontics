@@ -1,0 +1,440 @@
+\begin{appendix}
+	% Todo: add test files
+	\addappheadtotoc
+	
+	\chapter*{Appendix}
+	\section*{Appendix A - F1 Score Calculation}
+	
+	To interpret the evaluation metrics used in our benchmark, it is important to understand how the F1 score is computed. The F1 score is a harmonic mean of precision and recall, two fundamental metrics derived from the confusion matrix. In binary classification, the confusion matrix consists of:
+	
+	\begin{itemize}
+		\item \textbf{True Positives (TP)}: Correctly predicted positives
+		\item \textbf{False Positives (FP)}: Incorrectly predicted positives
+		\item \textbf{False Negatives (FN)}: Missed actual positives
+	\end{itemize}
+	
+	From these components, precision and recall are defined as:
+	
+	\[
+	\text{Precision} = \frac{TP}{TP + FP}, \quad \text{Recall} = \frac{TP}{TP + FN}
+	\]
+	
+	The F1 score is then calculated as:
+	
+	\[
+	\text{F1 Score} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+	\]
+	
+	This metric ranges from 0 to 1 (or 0\% to 100\%) and provides a balanced measure of a model’s performance, particularly in cases of class imbalance.
+	
+	\section*{Appendix B  - Prompt details}
+	
+	\begin{enumerate}[label=\textbf{(\alph*)}]
+		\item \textbf{Few-shot prompting} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Extrahiere eine strukturierte Problemliste (Diagnosen, Anomalien und klinisch relevante Befunde) aus der folgenden kieferorthopädischen Anamnese.} \\
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...}\\
+				\textit{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:}\\
+				\textit{Problemliste: ...}\\
+				\textit{Die Antwort muss auf deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{Instruction tunning style prompts (structured prompt)} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				
+				\textit{\textbf{Instruktion}: \\
+					Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+					Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+					Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+					Medizinische/orthodontische Terminologie verwenden. \\
+					Nur die Rangliste ausgeben.\\
+				}
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...}\\
+				\textit{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:}
+				\textit{Problemliste: ...}\\
+				\textit{Die Antwort muss auf deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{Role-based prompting} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...} \\
+				\textit{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
+				\textit{Problemliste: ...} \\
+				\textit{Die Antwort muss auf Deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{Role-based and Instruction tuning style prompts} 
+		
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Du bist ein erfahrener Kieferorthopäde. Deine Aufgabe besteht darin, relevante Probleme aus den Anamnesedaten der Patienten zu extrahieren, um strukturierte Problemlisten zu erstellen.} \\
+				\textit{\textbf{Instruktion}: \\
+					Lies die vollständigen kieferorthopädischen Patientendaten und extrahiere die zugehörige Problemliste.\\
+					Nur Probleme aufnehmen, die im Text erwähnt oder stark angedeutet werden.\\
+					Probleme nach klinischer Relevanz vom wichtigsten zum unwichtigsten ordnen.\\
+					Medizinische/orthodontische Terminologie verwenden. \\
+					Nur die Rangliste ausgeben.\\
+				}
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...} \\
+				\textit{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
+				\textit{Problemliste: ...} \\
+				\textit{Die Antwort muss auf Deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+		\item \textbf{High level Chain-of-thoughts}
+		\begin{center}
+			\begin{tcolorbox}[colback=gray!5!white, colframe=gray!5!white, width=0.8\textwidth, boxrule=1pt, arc=0mm]
+				\textit{Analysiere die Anamnese Schritt für Schritt.} \\
+				\textit{Für jeden Abschnitt: 
+					\begin{enumerate}[label=\arabic*)]
+						\item Gib eine kurze Zusammenfassung des Befunds.
+						\item Prüfe, ob er auf ein kieferorthopädisch relevantes Problem hindeutet.
+						\item Wenn ja, beschreibe das Problem klar und spezifisch.
+					\end{enumerate}}
+				\textit{Wiederhole dies für alle Abschnitte und gib am Ende eine vollständige Problemliste aus.} \\
+				\textbf{\textit{Beispiel 1:}} \\
+				\textit{Anamnese: ...} \\
+				\textit{Problemliste: ...} \\
+				\textit{...} \\
+				\textit{Erstelle jetzt die Problemliste für diese Anamnese:} \\
+				\textit{Problemliste:} \\
+				\textit{Die Antwort muss auf Deutsch formuliert sein.}
+			\end{tcolorbox}
+		\end{center}
+		
+	\end{enumerate}
+	
+	\section*{Appendix C - Evaluation metrics}
+	\label{sec:appendix-b---tests}
+	
+	\subsection*{G-Eval tests}
+	
+	\label{subsec:g-eval-tests}
+	
+	\begin{enumerate}[label=\textbf{(\alph*)}]
+		\item \textbf{Comparing the output with the ground truth:} \\
+		Bewerten Sie, ob die eingereichte Problemliste semantisch mit der erwarteten Referenz übereinstimmt.
+		Referenzliste: EXPECTED\_OUTPUT. Berücksichtigen Sie dabei inhaltliche Entsprechung, medizinische Bedeutung und Ausdrucksweise – nicht bloß Wortlaut oder Reihenfolge.
+		\item \textbf{Comparing the output with the ground truth (different prompt):}\\
+		Vergleichen Sie die übergebene Problemliste mit der Referenz und beurteilen Sie die Vollständigkeit.
+		Referenz: EXPECTED\_OUTPUT. Sind alle wesentlichen medizinischen Probleme enthalten?
+		\item \textbf{Evaluating the output with the persona of a physician:}\\
+		Sie sind ein erfahrener medizinischer Fachangestellter mit gutem Urteilsvermögen.
+		Bewerte die folgende Problemliste daraufhin, ob sie plausibel von einem Menschen mit medizinischem Hintergrund erstellt wurde.
+		Achte dabei auf Verständlichkeit, medizinische Logik und sprachliche Natürlichkeit.
+		\item \textbf{Checking if the output uses technical terms:}\\
+		Bewerten Sie, ob die Problemliste ausschließlich medizinisch relevante Begriffe enthält.
+		Nicht-medizinische oder unspezifische Begriffe wie ``Unwohlsein'', ``Probleme'', ``Krankheit'' sind zu vermeiden.
+		\item \textbf{Checking if the output contains duplicates:} \\
+		Enthält die Problemliste inhaltlich redundante oder doppelt genannte Begriffe?
+		Beispiel: ``Diabetes mellitus Typ 2'' und ``Zuckerkrankheit'' gelten als Duplikat.
+		\item \textbf{Checking if the formulation of the ouput is for physicians:}\\
+		Ist die Problemliste für medizinisches Fachpersonal klar und verständlich formuliert?
+		Vermeiden Sie vage, mehrdeutige oder laienhafte Begriffe. 
+	\end{enumerate}
+	
+	\newpage
+	
+	\section*{Appendix D - Evaluation results}
+	\label{sec:test-results}
+	\subsection*{Evaluation Results for German capacities - LM Evaluation Harness}
+	\label{subsec:language-tests-result}
+	\begin{enumerate}[label=\textbf{(\alph*)}]
+		
+		\item \textbf{Llama3:latest (8.0B)}
+		\begin{figure}[H]
+			\includegraphics[width=\linewidth]{graphics/llama.png}
+			\caption{Evaluation Results for German capacities for Llama3:latest (8.0B)}
+			\label{fig:llama}
+		\end{figure}
+		
+		\item \textbf{Mistral:latest (7.2B)}
+		\begin{figure}[H]
+			\includegraphics[width=\linewidth]{graphics/mistral.png}
+			\caption{Evaluation Results for German capacities for Mistral:latest (7.2B)}
+			\label{fig:mistral}
+		\end{figure}
+		
+		\item \textbf{Gemma 2 (27B)}
+		\begin{figure}[H]
+			\includegraphics[width=\linewidth]{graphics/Gemma.png}
+			\caption{Evaluation Results for German capacities for Gemma 2 (27B)}
+			\label{fig:gemma}
+		\end{figure}
+		
+		\item \textbf{Mixtral 8 (22B)}
+		\begin{figure}[H]
+			\includegraphics[width=\linewidth]{graphics/mixtral.png}
+			\caption{Evaluation Results for German capacities for Mixtral 8 (22B)}
+			\label{fig:mixtral}
+		\end{figure}
+		
+		\item \textbf{Phi3.5:latest (3.8B)}
+		\begin{figure}[H]
+			\includegraphics[width=\linewidth]{graphics/phi.png}
+			\caption{Evaluation Results for German capacities for Phi3.5:latest (3.8B)}
+			\label{fig:Phi}
+		\end{figure}
+		
+		\item \textbf{Qwen2.5 (14B)}
+		\begin{figure}[H]
+			\includegraphics[width=\linewidth]{graphics/qwen.png}
+			\caption{Evaluation Results for German capacities for Qwen2.5 (14B)}
+			\label{fig:qwen}
+		\end{figure}
+	\end{enumerate}
+	
+	\subsection*{Evaluation Results for Problem List Generation - Promptfoo}
+	\label{subsec:promptfoo-tests-result}
+	% Mistral Results
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{000000} \textbf{Test run 1}} & \multicolumn{5}{c|}{mistral:latest} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot} & \multicolumn{1}{l|}{instruct tunning} & \multicolumn{1}{l|}{role prompting} & \multicolumn{1}{l|}{role instruction} & CoT         \\ \hline
+			1         & \multicolumn{1}{l|}{0,8}      & \multicolumn{1}{l|}{0,59}             & \multicolumn{1}{l|}{0,59}           & \multicolumn{1}{l|}{0,83}             & 0,73        \\ \hline
+			2         & \multicolumn{1}{l|}{0,65}     & \multicolumn{1}{l|}{0,64}             & \multicolumn{1}{l|}{0,79}           & \multicolumn{1}{l|}{0,55}             & 0,86        \\ \hline
+			3         & \multicolumn{1}{l|}{0,69}     & \multicolumn{1}{l|}{0,67}             & \multicolumn{1}{l|}{0,86}           & \multicolumn{1}{l|}{0,67}             & 0,7         \\ \hline
+			4         & \multicolumn{1}{l|}{0,72}     & \multicolumn{1}{l|}{0,35}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,69}             & 0,76        \\ \hline
+			5         & \multicolumn{1}{l|}{0,93}     & \multicolumn{1}{l|}{0,93}             & \multicolumn{1}{l|}{0,92}           & \multicolumn{1}{l|}{0,98}             & 0,9         \\ \hline
+			6         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,86}             & \multicolumn{1}{l|}{0,88}           & \multicolumn{1}{l|}{0,9}              & 0,81        \\ \hline
+			7         & \multicolumn{1}{l|}{0,86}     & \multicolumn{1}{l|}{0,7}              & \multicolumn{1}{l|}{0,84}           & \multicolumn{1}{l|}{0,71}             & 0,75        \\ \hline
+			8         & \multicolumn{1}{l|}{0,81}     & \multicolumn{1}{l|}{0,86}             & \multicolumn{1}{l|}{0,84}           & \multicolumn{1}{l|}{0,86}             & 0,58        \\ \hline
+			9         & \multicolumn{1}{l|}{0,71}     & \multicolumn{1}{l|}{0,75}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,53}             & 0,46        \\ \hline
+			10        & \multicolumn{1}{l|}{0,47}     & \multicolumn{1}{l|}{0,68}             & \multicolumn{1}{l|}{0,79}           & \multicolumn{1}{l|}{0,7}              & 0,72        \\ \hline
+			11        & \multicolumn{1}{l|}{0,82}     & \multicolumn{1}{l|}{0,72}             & \multicolumn{1}{l|}{0,79}           & \multicolumn{1}{l|}{0,64}             & 0,55        \\ \hline
+			12        & \multicolumn{1}{l|}{0,86}     & \multicolumn{1}{l|}{0,83}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,92}             & 0,93        \\ \hline
+			13        & \multicolumn{1}{l|}{0,87}     & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,96}           & \multicolumn{1}{l|}{0,87}             & 0,95        \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,776}    & \multicolumn{1}{l|}{0,731}            & \multicolumn{1}{l|}{0,822}    & \multicolumn{1}{l|}{0,758}      & 0,746 \\ \hline
+		\end{tabular}
+		\caption{First test run: Test score for each engineering technique (mistral:latest)}
+		\label{tab:first-mistral}
+		
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{333333} \textbf{Test run 2}} & \multicolumn{5}{c|}{mistral:latest} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning}                                     & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction}                                     & CoT                                                  \\ \hline
+			1         & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,7}                                                  & \multicolumn{1}{l|}{0,72}                                                 & \multicolumn{1}{l|}{0,66}                                                 & 0,68                                                 \\ \hline
+			2         & \multicolumn{1}{l|}{0,61}                                                 & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,67}                                                 & \multicolumn{1}{l|}{0,65}                                                 & 0,69                                                 \\ \hline
+			3         & \multicolumn{1}{l|}{0,89}                                                 & \multicolumn{1}{l|}{0,56}                                                 & \multicolumn{1}{l|}{0,9}                                                  & \multicolumn{1}{l|}{0,71}                                                 & 0,58                                                 \\ \hline
+			4         & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,63}                                                 & \multicolumn{1}{l|}{0,65}                                                 & \multicolumn{1}{l|}{0,79}                                                 & 0,48                                                 \\ \hline
+			5         & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,76}                                                 & \multicolumn{1}{l|}{0,78}                                                 & 0,96                                                 \\ \hline
+			6         & \multicolumn{1}{l|}{0,8}                                                  & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,71}                                                 & \multicolumn{1}{l|}{0,55}                                                 & 0,81                                                 \\ \hline
+			7         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,58                                                 \\ \hline
+			8         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,64                                                 \\ \hline
+			9         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,67}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error} \\ \hline
+			10        & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,61}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,58                                                 \\ \hline
+			11        & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,56}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,74                                                 \\ \hline
+			12        & \multicolumn{1}{l|}{0,59}                                                 & \multicolumn{1}{l|}{0,94}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,85                                                 \\ \hline
+			13        & \multicolumn{1}{l|}{0,86}                                                 & \multicolumn{1}{l|}{0,58}                                                 & \multicolumn{1}{l|}{0,6}                                                  & \multicolumn{1}{l|}{0,9}                                                  & 0,82                                                 \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,727}                                                & \multicolumn{1}{l|}{0,691}                                                & \multicolumn{1}{l|}{0,689}                                          & \multicolumn{1}{l|}{0,72}                                                 & 0,701                                          \\ \hline
+		\end{tabular}
+		\caption{Second test run: Test score for each engineering technique (mistral:latest)}
+		\label{tab:second-mistral}
+		
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{333333} \textbf{Test run 3}} & \multicolumn{5}{c|}{mistral:latest} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot} & \multicolumn{1}{l|}{instruct tunning} & \multicolumn{1}{l|}{role prompting} & \multicolumn{1}{l|}{role instruction} & CoT         \\ \hline
+			1         & \multicolumn{1}{l|}{0,82}     & \multicolumn{1}{l|}{0,67}             & \multicolumn{1}{l|}{0,78}           & \multicolumn{1}{l|}{0,7}              & 0,84        \\ \hline
+			2         & \multicolumn{1}{l|}{0,79}     & \multicolumn{1}{l|}{0,63}             & \multicolumn{1}{l|}{0,8}            & \multicolumn{1}{l|}{0,8}              & 0,85        \\ \hline
+			3         & \multicolumn{1}{l|}{0,75}     & \multicolumn{1}{l|}{0,77}             & \multicolumn{1}{l|}{0,75}           & \multicolumn{1}{l|}{0,76}             & 0,7         \\ \hline
+			4         & \multicolumn{1}{l|}{0,81}     & \multicolumn{1}{l|}{0,78}             & \multicolumn{1}{l|}{0,41}           & \multicolumn{1}{l|}{0,72}             & 0,61        \\ \hline
+			5         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,81}           & \multicolumn{1}{l|}{0,9}              & 0,95        \\ \hline
+			6         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,95}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,92}             & 0,9         \\ \hline
+			7         & \multicolumn{1}{l|}{0,83}     & \multicolumn{1}{l|}{0,67}             & \multicolumn{1}{l|}{0,83}           & \multicolumn{1}{l|}{0,59}             & 0,93        \\ \hline
+			8         & \multicolumn{1}{l|}{0,78}     & \multicolumn{1}{l|}{0,76}             & \multicolumn{1}{l|}{0,67}           & \multicolumn{1}{l|}{0,74}             & 0,85        \\ \hline
+			9         & \multicolumn{1}{l|}{0,79}     & \multicolumn{1}{l|}{0,78}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,67}             & 0,77        \\ \hline
+			10        & \multicolumn{1}{l|}{0,67}     & \multicolumn{1}{l|}{0,68}             & \multicolumn{1}{l|}{0,76}           & \multicolumn{1}{l|}{0,61}             & 0,84        \\ \hline
+			11        & \multicolumn{1}{l|}{0,71}     & \multicolumn{1}{l|}{0,43}             & \multicolumn{1}{l|}{0,66}           & \multicolumn{1}{l|}{0,44}             & 0,63        \\ \hline
+			12        & \multicolumn{1}{l|}{0,83}     & \multicolumn{1}{l|}{0,88}             & \multicolumn{1}{l|}{0,9}            & \multicolumn{1}{l|}{0,96}             & 0,93        \\ \hline
+			13        & \multicolumn{1}{l|}{0,95}     & \multicolumn{1}{l|}{0,95}             & \multicolumn{1}{l|}{0,94}           & \multicolumn{1}{l|}{0,95}             & 0,96        \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,81}     & \multicolumn{1}{l|}{0,759}            & \multicolumn{1}{l|}{0,768}    & \multicolumn{1}{l|}{0,751}      & 0,828 \\ \hline
+		\end{tabular}
+		\caption{Third test run: Test score for each engineering technique (mistral:latest)}
+		\label{tab:third-mistral}
+		
+	\end{table}
+	
+	% TODO: round avg scores to the third digit
+	% Llama3 results
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{333333} \textbf{Test run 1}} & \multicolumn{5}{c|}{llama3:latest} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning}                                     & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction}                                     & CoT         \\ \hline
+			1         & \multicolumn{1}{l|}{0,72}                                                 & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,63}                                                 & 0,6         \\ \hline
+			2         & \multicolumn{1}{l|}{0,71}                                                 & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,72}                                                 & \multicolumn{1}{l|}{0,72}                                                 & 0,41        \\ \hline
+			3         & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,8}                                                  & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,54}                                                 & 0,65        \\ \hline
+			4         & \multicolumn{1}{l|}{0,74}                                                 & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,86}                                                 & \multicolumn{1}{l|}{0,79}                                                 & 0,78        \\ \hline
+			5         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{0,81}                                                 & \multicolumn{1}{l|}{0,77}                                                 & 0,86        \\ \hline
+			6         & \multicolumn{1}{l|}{0,86}                                                 & \multicolumn{1}{l|}{0,81}                                                 & \multicolumn{1}{l|}{0,86}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,87        \\ \hline
+			7         & \multicolumn{1}{l|}{0,77}                                                 & \multicolumn{1}{l|}{0,58}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,57}                                                 & 0,42        \\ \hline
+			8         & \multicolumn{1}{l|}{0,79}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,77}                                                 & 0,79        \\ \hline
+			9         & \multicolumn{1}{l|}{0,68}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,7}                                                  & 0,68        \\ \hline
+			10        & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,63}                                                 & \multicolumn{1}{l|}{0,6}                                                  & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,62        \\ \hline
+			11        & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,61}                                                 & \multicolumn{1}{l|}{0,62}                                                 & 0,34        \\ \hline
+			12        & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,77}                                                 & 0,84        \\ \hline
+			13        & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,72}                                                 & 0,81        \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,768}                                                & \multicolumn{1}{l|}{0,736}                                                & \multicolumn{1}{l|}{0,756}                                          & \multicolumn{1}{l|}{0,691}                                          & 0,667 \\ \hline
+		\end{tabular}
+		\caption{First test run: Test score for each engineering technique (llama3:latest)}
+		\label{tab:first-llama}
+		
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{333333} \textbf{Test run 2}} & \multicolumn{5}{c|}{llama3:latest} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning} & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction}                                     & CoT         \\ \hline
+			1         & \multicolumn{1}{l|}{0,87}                                                 & \multicolumn{1}{l|}{0,7}              & \multicolumn{1}{l|}{0,8}                                                  & \multicolumn{1}{l|}{0,82}                                                 & 0,82        \\ \hline
+			2         & \multicolumn{1}{l|}{0,75}                                                 & \multicolumn{1}{l|}{0,83}             & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{0,88}                                                 & 0,74        \\ \hline
+			3         & \multicolumn{1}{l|}{0,86}                                                 & \multicolumn{1}{l|}{0,78}             & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,81}                                                 & 0,57        \\ \hline
+			4         & \multicolumn{1}{l|}{0,57}                                                 & \multicolumn{1}{l|}{0,75}             & \multicolumn{1}{l|}{0,63}                                                 & \multicolumn{1}{l|}{0,49}                                                 & 0,6         \\ \hline
+			5         & \multicolumn{1}{l|}{0,68}                                                 & \multicolumn{1}{l|}{0,82}             & \multicolumn{1}{l|}{0,81}                                                 & \multicolumn{1}{l|}{0,76}                                                 & 0,84        \\ \hline
+			6         & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,74}             & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,87}                                                 & 0,84        \\ \hline
+			7         & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{0,32}             & \multicolumn{1}{l|}{0,76}                                                 & \multicolumn{1}{l|}{0,77}                                                 & 0,47        \\ \hline
+			8         & \multicolumn{1}{l|}{0,75}                                                 & \multicolumn{1}{l|}{0,75}             & \multicolumn{1}{l|}{0,71}                                                 & \multicolumn{1}{l|}{0,84}                                                 & 0,68        \\ \hline
+			9         & \multicolumn{1}{l|}{0,77}                                                 & \multicolumn{1}{l|}{0,7}              & \multicolumn{1}{l|}{0,56}                                                 & \multicolumn{1}{l|}{0,38}                                                 & 0,42        \\ \hline
+			10        & \multicolumn{1}{l|}{0,68}                                                 & \multicolumn{1}{l|}{0,63}             & \multicolumn{1}{l|}{0,68}                                                 & \multicolumn{1}{l|}{0,52}                                                 & 0,69        \\ \hline
+			11        & \multicolumn{1}{l|}{0,65}                                                 & \multicolumn{1}{l|}{0,37}             & \multicolumn{1}{l|}{0,4}                                                  & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,39        \\ \hline
+			12        & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,8}              & \multicolumn{1}{l|}{0,8}                                                  & \multicolumn{1}{l|}{0,7}                                                  & 0,88        \\ \hline
+			13        & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,84}             & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,86        \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,733}                                                & \multicolumn{1}{l|}{0,695}            & \multicolumn{1}{l|}{0,703}                                               & \multicolumn{1}{l|}{0,713}                                          & 0,677 \\ \hline
+		\end{tabular}
+		\caption{Second test run: Test score for each engineering technique (llama3:latest)}
+		\label{tab:second-llama}
+		
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{333333} \textbf{Test run 3}} & \multicolumn{5}{c|}{llama3:latest} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning}                                     & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction}                                     & CoT   \\ \hline
+			1         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,63}                                                 & 0,62  \\ \hline
+			2         & \multicolumn{1}{l|}{0,77}                                                 & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,54}                                                 & 0,42  \\ \hline
+			3         & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{0,6}                                                  & \multicolumn{1}{l|}{0,6}                                                  & 0,67  \\ \hline
+			4         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,7}                                                  & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,78  \\ \hline
+			5         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,77}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,86}                                                 & 0,86  \\ \hline
+			6         & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,79}                                                 & \multicolumn{1}{l|}{0,75}                                                 & 0,87  \\ \hline
+			7         & \multicolumn{1}{l|}{0,5}                                                  & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{0,58}                                                 & \multicolumn{1}{l|}{0,5}                                                  & 0,42  \\ \hline
+			8         & \multicolumn{1}{l|}{0,43}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,87}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,79  \\ \hline
+			9         & \multicolumn{1}{l|}{0,75}                                                 & \multicolumn{1}{l|}{0,71}                                                 & \multicolumn{1}{l|}{0,73}                                                 & \multicolumn{1}{l|}{0,64}                                                 & 0,68  \\ \hline
+			10        & \multicolumn{1}{l|}{0,63}                                                 & \multicolumn{1}{l|}{0,45}                                                 & \multicolumn{1}{l|}{0,69}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,62  \\ \hline
+			11        & \multicolumn{1}{l|}{0,69}                                                 & \multicolumn{1}{l|}{0,43}                                                 & \multicolumn{1}{l|}{0,76}                                                 & \multicolumn{1}{l|}{0,47}                                                 & 0,34  \\ \hline
+			12        & \multicolumn{1}{l|}{0,72}                                                 & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{0,8}                                                  & \multicolumn{1}{l|}{0,8}                                                  & 0,84  \\ \hline
+			13        & \multicolumn{1}{l|}{0,88}                                                 & \multicolumn{1}{l|}{0,87}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,81}                                                 & 0,81  \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,692}                                                & \multicolumn{1}{l|}{0,705}                                                & \multicolumn{1}{l|}{0,735}                                                & \multicolumn{1}{l|}{0,660}                                                & 0,671 \\ \hline
+		\end{tabular}
+		\caption{First test run: Test score for each engineering technique (llama3:latest)}
+		\label{tab:third-llama}
+		
+	\end{table}
+	
+	
+	% Gemma results
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{000000} \textbf{Test run 1}} & \multicolumn{5}{c|}{gemma3 27b instruct} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning}                                     & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction} & CoT         \\ \hline
+			1         & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,84}             & 0,82        \\ \hline
+			2         & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{0,85}             & 0,78        \\ \hline
+			3         & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,79}             & 0,84        \\ \hline
+			4         & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,84}             & 0,88        \\ \hline
+			5         & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,84}             & 0,85        \\ \hline
+			6         & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,83}             & 0,9         \\ \hline
+			7         & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,82}             & 0,89        \\ \hline
+			8         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,81}             & 0,9         \\ \hline
+			9         & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,84}             & 0,92        \\ \hline
+			10        & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,81}                                                 & \multicolumn{1}{l|}{0,83}             & 0,9         \\ \hline
+			11        & \multicolumn{1}{l|}{0,81}                                                 & \multicolumn{1}{l|}{0,71}                                                 & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,79}             & 0,91        \\ \hline
+			12        & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,84}             & 0,92        \\ \hline
+			13        & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,78}                                                 & \multicolumn{1}{l|}{0,79}                                                 & \multicolumn{1}{l|}{0,84}             & 0,93        \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,828}                                                & \multicolumn{1}{l|}{0,821}                                                & \multicolumn{1}{l|}{0,825}                                          & \multicolumn{1}{l|}{0,828}      & 0,876 \\ \hline
+		\end{tabular}
+		
+		\caption{First test run: Test score for each engineering technique (gemma3 27b instruct)}
+		\label{tab:first-gemma}
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{000000} \textbf{Test run 2}} & \multicolumn{5}{c|}{gemma3 27b instruct} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot}                                             & \multicolumn{1}{l|}{instruct tunning}                                     & \multicolumn{1}{l|}{role prompting}                                       & \multicolumn{1}{l|}{role instruction}                                     & CoT         \\ \hline
+			1         & \multicolumn{1}{l|}{0,83}                                                 & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,9         \\ \hline
+			2         & \multicolumn{1}{l|}{0,66}                                                 & \multicolumn{1}{l|}{0,76}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,62}                                                 & 0,81        \\ \hline
+			3         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,68}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,9         \\ \hline
+			4         & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{0,76}                                                 & \multicolumn{1}{l|}{0,62}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,91        \\ \hline
+			5         & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,82}                                                 & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & 0,85        \\ \hline
+			6         & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,9}                                                  & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,86}                                                 & 0,9         \\ \hline
+			7         & \multicolumn{1}{l|}{0,75}                                                 & \multicolumn{1}{l|}{0,9}                                                  & \multicolumn{1}{l|}{\cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error}} & \multicolumn{1}{l|}{0,85}                                                 & 0,89        \\ \hline
+			8         & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{0,92}                                                 & \multicolumn{1}{l|}{0,87}                                                 & \multicolumn{1}{l|}{0,91}                                                 & 0,91        \\ \hline
+			9         & \multicolumn{1}{l|}{0,85}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,9}                                                  & 0,92        \\ \hline
+			10        & \multicolumn{1}{l|}{0,9}                                                  & \multicolumn{1}{l|}{0,9}                                                  & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,9}                                                  & 0,9         \\ \hline
+			11        & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,84}                                                 & \multicolumn{1}{l|}{0,91}                                                 & 0,91        \\ \hline
+			12        & \multicolumn{1}{l|}{0,93}                                                 & \multicolumn{1}{l|}{0,92}                                                 & \multicolumn{1}{l|}{0,92}                                                 & \multicolumn{1}{l|}{0,92}                                                 & 0,92        \\ \hline
+			13        & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,92}                                                 & \multicolumn{1}{l|}{0,91}                                                 & \multicolumn{1}{l|}{0,91}                                                 & 0,93        \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,841}                                                & \multicolumn{1}{l|}{0,861}                                                & \multicolumn{1}{l|}{0,857}                                          & \multicolumn{1}{l|}{0,864}                                          & 0,896 \\ \hline
+		\end{tabular}
+		\caption{Second test run: Test score for each engineering technique (gemma3 27b instruct)}
+		\label{tab:second-gemma}
+	\end{table}
+	
+	\begin{table}[H]
+		\begin{tabular}{|l|lllll|}
+			\hline
+			{\color[HTML]{343434} \textbf{Test run 3}} & \multicolumn{5}{c|}{gemma3 27b instruct} \\ \hline
+			Test Data & \multicolumn{1}{l|}{few shot} & \multicolumn{1}{l|}{instruct tunning} & \multicolumn{1}{l|}{role prompting} & \multicolumn{1}{l|}{role instruction} & CoT                                                  \\ \hline
+			1         & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,9}              & \multicolumn{1}{l|}{0,92}           & \multicolumn{1}{l|}{0,9}              & 0,73                                                 \\ \hline
+			2         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,9}              & \multicolumn{1}{l|}{0,9}            & \multicolumn{1}{l|}{0,83}             & \cellcolor[HTML]{FFC7CE}{\color[HTML]{9C0006} Error} \\ \hline
+			3         & \multicolumn{1}{l|}{0,85}     & \multicolumn{1}{l|}{0,85}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,53}             & 0,62                                                 \\ \hline
+			4         & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,91}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,91}             & 0,85                                                 \\ \hline
+			5         & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,9}              & \multicolumn{1}{l|}{0,9}            & \multicolumn{1}{l|}{0,9}              & 0,71                                                 \\ \hline
+			6         & \multicolumn{1}{l|}{0,84}     & \multicolumn{1}{l|}{0,9}              & \multicolumn{1}{l|}{0,89}           & \multicolumn{1}{l|}{0,89}             & 0,9                                                  \\ \hline
+			7         & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,9}              & \multicolumn{1}{l|}{0,89}           & \multicolumn{1}{l|}{0,91}             & 0,89                                                 \\ \hline
+			8         & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,9}            & \multicolumn{1}{l|}{0,91}             & 0,91                                                 \\ \hline
+			9         & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,91}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,9}              & 0,83                                                 \\ \hline
+			10        & \multicolumn{1}{l|}{0,9}      & \multicolumn{1}{l|}{0,9}              & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,9}              & 0,87                                                 \\ \hline
+			11        & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,91}             & \multicolumn{1}{l|}{0,9}            & \multicolumn{1}{l|}{0,91}             & 0,88                                                 \\ \hline
+			12        & \multicolumn{1}{l|}{0,93}     & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,92}           & \multicolumn{1}{l|}{0,92}             & 0,92                                                 \\ \hline
+			13        & \multicolumn{1}{l|}{0,91}     & \multicolumn{1}{l|}{0,92}             & \multicolumn{1}{l|}{0,91}           & \multicolumn{1}{l|}{0,91}             & 0,93                                                 \\ \hline
+			Avg       & \multicolumn{1}{l|}{0,899}    & \multicolumn{1}{l|}{0,903}            & \multicolumn{1}{l|}{0,904}    & \multicolumn{1}{l|}{0,871}      & 0,837                                          \\ \hline
+		\end{tabular}
+		
+		\caption{Third test run: Test score for each engineering technique (gemma3 27b instruct)}
+		\label{tab:third-gemma}
+	\end{table}
+\end{appendix}
