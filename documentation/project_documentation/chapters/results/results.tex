@@ -33,23 +33,6 @@ In the given use-case, F1 provides a more nuanced measure of semantic similarity
     \caption{Benchmarking Results on \texttt{xquad\_de} (0-shot)}
 \end{table}
 
-Based on the benchmark results (Table \ref{tab:model_benchmark}), three models that performed the best in terms of the F1 score in the German text were \textbf{Mistral}, \textbf{LLaMA3} and \textbf{Gemma 2}.
-These models demonstrated stronger comprehension capabilities in the German language, which is essential for this project's target goal.
-With this benchmarking step, it was able to make a well-informed selection of models for the next testing steps.
-
-
-Our evaluation (see figure \ref{fig:test-results}) compared the performance of Mistral (7.2B), LLaMA 3 (8.0B), and Gemma 2 (27B) across five prompting strategies: few-shot prompting, instruction tuning, role prompting, role instruction, and CoT prompting.
-
-In general, the disparities in performance among the various prompting techniques were negligible for all three models.
-While the implementation of prompt engineering strategies may have exhibited theoretical potential, empirical evidence has revealed that these strategies did not result in consistent or substantial enhancements in output quality.
-This finding indicates that, at least for the tasks evaluated, the inherent capabilities of the base models are the primary determinant of performance, rather than the choice of prompting technique.
-
-Among the models, Gemma achieved the best overall results.
-This may be attributed to its larger model size.
-Conversely, LLaMA 3 demonstrated consistent underperformance relative to Mistral and Gemma across the majority of prompting methods, indicating its status as the least effective performer in our tests.
-
-The individual test results are listed in \textbf{Appendix D}.
-
 \begin{figure}[ht]
     \centering
 
@@ -74,7 +57,7 @@ The individual test results are listed in \textbf{Appendix D}.
                 \addplot coordinates {(few shot, 0.771) (instruct tuning, 0.727) (role prompting, 0.760) (role instruction, 0.743) (CoT, 0.758)};
                 \addplot coordinates {(few shot, 0.731) (instruct tuning, 0.712) (role prompting, 0.731) (role instruction, 0.688) (CoT, 0.724)};
                 \addplot coordinates {(few shot, 0.856) (instruct tuning, 0.862) (role prompting, 0.862) (role instruction, 0.854) (CoT, 0.87)};
-                \legend{mistral:latest, llama3.1:latest, google:gemma 27b}
+                \legend{mistral, llama3.1, google:gemma 27b}
             \end{axis}
         \end{tikzpicture}%
     }
