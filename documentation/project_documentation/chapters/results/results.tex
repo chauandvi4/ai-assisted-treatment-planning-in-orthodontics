@@ -7,7 +7,8 @@ It is a strict measure of correctness, which is particularly useful for tasks re
 The F1 score, on the other hand, is the harmonic mean of precision and recall, calculated on the token level.
 Therefore, having a high F1 score implies simultaneously maximizing both precision and recall \cite{v7labsScoreMachine}.
 This metric allows for partial matches, or in other words, predicted answers that closely overlap with the ground truth.
-In the given use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match.The details of F1 score calculation are provided in \textbf{Appendix A}.
+In the given use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match.
+The details of F1 score calculation are provided in \textbf{Appendix A}.
 
 \begin{table}[h!]
     \centering
@@ -29,9 +30,12 @@ In the given use-case, F1 provides a more nuanced measure of semantic similarity
         & F1              & 0.1420         & $\pm$0.0038     \\
         \bottomrule
     \end{tabular}
-    \label{tab:model_benchmark}
-    \caption{Benchmarking Results on \texttt{xquad\_de} (0-shot)}
+    \caption{Benchmarking Results on \texttt{xquad\_de}
+    \label{tab:model_benchmark} (0-shot)}
 \end{table}
+
+
+The following table provides a concise summary of the results obtained from the prompting tests which were defined in \ref{sec:metrics}.
 
 \begin{figure}[ht]
     \centering
