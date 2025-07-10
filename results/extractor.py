@@ -29,7 +29,7 @@ for filename in os.listdir('.'):
                     cleaned = clean_content(raw)
                     output_rows.append({
                         'fileId': filename.removesuffix('-table.csv'),
-                        'generationInformation': col.removesuffix('.js'),
+                        'generationInformation': col.removesuffix('.js').replace('prompts\\', ''),
                         'status': '[FAIL]' if '[FAIL]' in raw else '[PASS]',
                         'problemlist': cleaned
                     })
