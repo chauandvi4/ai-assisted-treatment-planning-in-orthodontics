@@ -77,6 +77,8 @@ def extract_from_json():
                                     score = out.get('score')
                                     provider = meta_data.get(out.get('promptId'))
 
+                                    expected_problem_list = out.get('testCase', {}).get('vars', {}).get('expectedOutput', 'No expected problem list found.')
+
                                     if problem_list == '':
                                         continue
 
@@ -85,7 +87,8 @@ def extract_from_json():
                                             'litellm:').strip(),
                                         'type': provider[1],
                                         'score': score,
-                                        'problemList': problem_list
+                                        'problemList': problem_list,
+                                        'expectedProblemlist': expected_problem_list,
                                     })
 
 
@@ -95,7 +98,7 @@ def extract_from_json():
                     print(f"Anderer Fehler bei {filename}: {e}")
 
     with open('output.csv', 'w', newline='', encoding='utf-8') as outfile:
-        fieldnames = ['provider', 'type', 'score', 'problemList']
+        fieldnames = ['provider', 'type', 'score', 'problemList', 'expectedProblemlist']
         writer = csv.DictWriter(outfile, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(output_rows)
