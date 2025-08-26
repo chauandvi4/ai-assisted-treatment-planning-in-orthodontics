@@ -1,0 +1,135 @@
+
+\documentclass[12pt,a4paper]{report}
+
+
+% packages
+\usepackage[english]{babel}
+\usepackage{blindtext}
+\usepackage{graphicx}
+\usepackage{titling}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{scrlayer-scrpage}
+
+\usepackage[a4paper,
+			left=1.7cm,
+			right=1.7cm,
+			top=4cm,
+]{geometry}
+
+% setup
+\newcommand{\topic}{Comparison of prompt engineering techniques for generating problem lists from anamnesis reports using Large Language Models}
+\newcommand{\bibliostyle}{plain}
+\newcommand{\bibliofilename}{references}
+
+% header
+\ihead{Software Engineering Master, Deep Learning}
+\ohead{\includegraphics[height=2cm]{hhn_logo.jpg}}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,      
+	urlcolor=blue,
+	citecolor=blue,
+	pdfpagemode=FullScreen,
+}
+
+\title{\topic}
+
+\author{
+	Group:
+	\href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}
+	\and
+	\href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}
+	\and
+	\href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+}
+
+
+\begin{document}
+	
+	\twocolumn[
+	\begin{@twocolumnfalse}
+		\begin{flushleft}
+			\doublespacing
+			{\large Project proposal}
+			\newline
+			\textbf{\huge \thetitle}
+			\newline
+			\theauthor
+		\end{flushleft}
+		\vspace{1.5em}
+	\end{@twocolumnfalse}
+	]
+	
+	\singlespacing
+	
+	
+		
+	\section*{Objective}
+		The objective of this project is to identify the most fitting prompts, input parameters and Large Language Models (LLMs) for generating a problem list based on an anamnesis report, with the aim of ensuring that the generated problem list is mostly semantically equivalent to one created by a medical professional. While the problem lists will primarily be generated in German, other languages like Vietnamese will also be considered for the purpose of comparison.
+		
+		The project is exclusively concerned with enhancing the outputs of LLMs through input parameters and prompt engineering \cite{LemuelNon2024} methods, such as in-context learning \cite{Shah2025} or re\-trie\-val-aug\-men\-ted generation (RAG) \cite{Merritt2025} rather than fine-tuning the LLMs. A further limitation is presented by the fact that evaluation of LLMs is only possible in instances where they are either freely available or provided by the Hochschule Heilbronn.
+		
+	\section*{Strategy}
+	
+		In order to achieve the objective of this project an iterative workflow inspired by agile methodologies such as Scrum will be implemented. Additionally, the objective is to implement a testing framework for prompt evaluation to minimize the expense of manual analysis. Also implementing a testing framework allows to run a greater number of tests per prompt, which increases the reliability, quality and robustness of the results. This is due to the fact that LLMs do not produce outputs deterministicly.
+	
+	\subsection*{Workflow}
+		Each workflow iteration begins with a research on prompt engineering techniques and strategies. This is followed by the creation of new or the refinement of existing prompts. Once the new set of prompts is created, test data is automatically collected in the form of pre-defined metric(s) using a prompt testing framework such as promptfoo \cite{Promptfoo2025}. The final step in an iteration is to document and evaluate the data collected, draw conclusions and set goals for the next iteration.
+	
+	\subsection*{Preparations}
+		The initial iteration comprises a series of preparatory measures, like the establishment of the prompt testing framework.
+		Furthermore it is mandatory to prepare and familiarize with the test data set that has been provided, incorporating the ground truths.
+		
+		
+		Additionally, the selection of LLMs and metric(s) must be conducted in advance to allow for comparison of all results from each iteration.
+		
+	\subsubsection*{LLMs}
+		
+		A collection of LLMs will be informed by research into which are cost-free accessible, and by reaching out to the system administrators at Hoch\-schu\-le Heil\-bro\-nn to ascertain which are available to the group.
+		Following this collection, a set of LLMs will be determined, with a focus on cutting-edge LLMs and LLMs selected by the tutor, such as LLama3.1.
+		
+		
+		
+	\subsubsection*{Metric(s)}
+	
+		As previous stated the objective is to generate semantically similar problem lists compared to ones written by a medical professional.
+		
+		Following the metric(s) will be based on semantic similarities. This will most likely accomplished by comparing the outputs of the tests with the ground truths from the given data set using a selected LLM or something like the BE\-RT\-Score \cite{Zhang2019}.
+		
+		
+	
+	\section*{Anticipated Outcomes}
+		
+		The group hy\-po\-the\-sis\-es that the outcomes can be enhanced by pro\-mpt engineering strategies up to a given point, on account of limited control over LLM behavior through input alone.
+		
+		A benchmark, which is arguably unattainable, may be compared to a Turing Test \cite{Turing1950}, wherein a medical professional is unable to differentiate between a problem list generated by the LLM and one composed by another medical professional.
+		While this upper bound is acknowledged as unreachable for this project it still can serve as an aspirational goal to be reached.
+		
+	
+	\section*{Submission Format}
+		
+		The suggested submission format is a report including the following:
+		
+		\begin{itemize}
+			\item Instructions on how to setup the project and continue testing
+			\item Research results
+			\item Documentation of all prompts
+			\item Documentation of all test results
+			\item Conclusion
+		\end{itemize}
+		
+		Additionally the source code the group used for the automated tests is provided.
+	
+	\renewcommand{\chapter}[2]{}
+	\section*{References}
+	\begingroup
+	\small
+	\bibliographystyle{\bibliostyle}
+	\bibliography{\bibliofilename}
+	
+	\endgroup
+	
+	
+\end{document}

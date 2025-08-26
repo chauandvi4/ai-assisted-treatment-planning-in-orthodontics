@@ -1,0 +1,126 @@
+%
+%  Thesis template for Heilbronn University of Applied Sciences
+%
+%  Created by Prof. Dr. Detlef Stern on 2010-08-14.
+%  Updated by Valentin Weber on 2020-10-05.
+%  Copyright (c) 2020 . All rights reserved.
+%
+\documentclass[12pt,toc=bib,toc=listof]{scrreprt}
+
+% Language and encoding
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Math, layout, and formatting
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{hhline}
+\usepackage[toc,page]{appendix}
+
+% Graphics and plots
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+%\usepgfplotslibrary{external}
+%\tikzexternalize
+
+% Hyperlinks
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    filecolor=blue,
+    urlcolor=blue
+}
+\usepackage{doi}
+
+% Bibliography
+\usepackage[style=ieee,url=true,doi=true,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+
+% Page style
+\usepackage[headsepline]{scrlayer-scrpage}
+\usepackage{blindtext}
+\pagestyle{scrheadings}
+\clearscrheadfoot
+\ihead{\hhnsubject: \reprttopic}
+\ohead{\pagemark}
+\renewcommand*{\chapterpagestyle}{scrheadings}
+\renewcommand*{\chapterheadstartvskip}{}
+
+% Metadata
+\newcommand{\hhnsubject}{SEM, Deep Learning}
+\newcommand{\hhnsubjectnum}{172371}
+\newcommand{\hhnlecturer}{Ruben Nuredini, Ph.D}
+\newcommand{\reprttopic}{AI-Assisted Treatment Planning in Orthodontics}
+
+% Title page
+\titlehead{\flushright\includegraphics{graphics/hhn_en.png}}
+\subject{{\hhnsubject{} (\hhnsubjectnum{})}}
+\title{\reprttopic}
+\author{
+    \href{mailto:xtran@stud.hs-heilbronn.de}{Xuan-Tien Tran}\\
+    \href{mailto:ntruong@stud.hs-heilbronn.de}{Ngoc-Minh-Chau Truong}\\
+    \href{mailto:mkoenig2@stud.hs-heilbronn.de}{Maximilian König}
+}
+\publishers{Submitted to \hhnlecturer}
+
+\begin{document}
+    \pagenumbering{arabic}
+    \selectlanguage{english}
+    \maketitle
+    \newgeometry{left=30mm, top=25mm, right=15mm, bottom=25mm}
+    \tableofcontents
+    \addchap{List of Abbreviations} % (fold)
+    \label{sec:listofabbrv}
+
+    \begin{description}
+        \item[BLEU:] Bilingual Evaluation Understudy
+        \item[CLI:] Command-Line Interface
+        \item[CoT:] Chain-of-Thought
+        \item[EM:] Exact Match
+        \item[F1:] F1 Score (harmonic mean of precision and recall)
+        \item[FN:] False negatives
+        \item[FP:] False positives
+        \item[LLMs:] Large Language Models
+        \item[LM:] Language Model
+        \item[LLaMA:] Large Language Model Meta AI
+        \item[MoE:] Mixture of Experts
+        \item[MTEB:] Massive Text Embedding Benchmark
+        \item[ROUGE:] Recall-Oriented Understudy for Gisting Evaluation
+        \item[TP:] True positives
+        \item[XQuAD:] Cross-lingual Question Answering Dataset
+    \end{description}
+    % chapter listofabbrv (end)
+
+    \listoffigures
+    \listoftables
+
+    \onehalfspacing
+
+    \input{./chapters/introduction/introduction}
+
+    \input{./chapters/methods/methods}
+
+    \input{./chapters/results/results}
+
+    \input{./chapters/discussion/discussion}
+
+    \def\bibname{References}
+    \label{sec:references}
+    \printbibliography
+
+    \input{./chapters/appendix/appendix}
+
+\end{document}

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+# Learn more about building a configuration: https://promptfoo.dev/docs/configuration/guide
+
+description: "AI assisted treatment planning in orthodontics: Testing"
+commandLineOptions:
+  table: true
+  share: false
+  maxConcurrency: 10
+
+prompts:
+  - file://prompts/fewShotPrompting.js
+  - file://prompts/instructionTunningPrompting.js
+  - file://prompts/rolePrompting.js
+  - file://prompts/roleInstructionPrompting.js
+  - file://prompts/CoT.js
+
+
+providers:
+  - id: litellm:stackit_gemma-3-27b
+    config:
+      apiBaseUrl: https://llm.hiqs.de
+  - id: 'file://provider.py'
+    label: 'HHN - mistral:latest'
+    config:
+      model: "mistral:latest"
+  - id: 'file://provider.py'
+    label: 'HHN - llama3:latest'
+    config:
+      model: "llama3:latest"
+      
+defaultTest:
+  options:
+    provider:
+      id: litellm:stackit_gemma-3-27b
+      config:
+        apiBaseUrl: https://llm.hiqs.de
+
+      embedding:
+        id: litellm:e5-mistral-7b-instruct
+        config:
+          apiBaseUrl: https://llm.hiqs.de/v1/
+
+tests: file://test_generator.py:generate_tests

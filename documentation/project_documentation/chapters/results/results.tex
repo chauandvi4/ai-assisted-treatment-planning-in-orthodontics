@@ -1,0 +1,74 @@
+\chapter{Results}
+\label{ch:result}
+
+In terms of the German capacities benchmark, results of two evaluation metrics were received: Exact match (EM) and F1 score \cite{rajpurkar2016squad}.
+The Exact Match metric measures the percentage of predictions that match exactly the ground truth answers, without any difference in wording.
+It is a strict measure of correctness, which is particularly useful for tasks requiring high precision.
+The F1 score, on the other hand, is the harmonic mean of precision and recall, calculated on the token level.
+Therefore, having a high F1 score implies simultaneously maximizing both precision and recall \cite{v7labsScoreMachine}.
+This metric allows for partial matches, or in other words, predicted answers that closely overlap with the ground truth.
+In the given use-case, F1 provides a more nuanced measure of semantic similarity than Exact Match.
+The details of F1 score calculation are provided in \textbf{Appendix A}.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{llrr}
+        \toprule
+        \textbf{Model}        & \textbf{Metric} & \textbf{Value} & \textbf{StdErr} \\
+        \midrule
+        LLaMA3:latest (8.0B)  & EM              & 0.0849         & $\pm$0.0081     \\
+        & F1              & 0.3082         & $\pm$0.0084     \\
+        Mistral:latest (7.2B) & EM              & 0.0983         & $\pm$0.0086     \\
+        & F1              & 0.3089         & $\pm$0.0087     \\
+        Gemma 2 (27B)         & EM              & 0.0042         & $\pm$0.0019     \\
+        & F1              & 0.2473         & $\pm$0.0056     \\
+        Mixtral 8 (22B)       & EM              & 0.0176         & $\pm$0.0038     \\
+        & F1              & 0.2051         & $\pm$0.0055     \\
+        Phi3.5:latest (3.8B)  & EM              & 0.0067         & $\pm$0.0024     \\
+        & F1              & 0.0916         & $\pm$0.0034     \\
+        Qwen2.5 (14B)         & EM              & 0.0000         & $\pm$0.0000     \\
+        & F1              & 0.1420         & $\pm$0.0038     \\
+        \bottomrule
+    \end{tabular}
+    \caption{Benchmarking Results on \texttt{xquad\_de}
+    \label{tab:model_benchmark} (0-shot)}
+\end{table}
+
+
+The following table provides a concise summary of the results obtained from the prompting tests which were defined in \ref{sec:metrics}.
+
+\begin{figure}[ht]
+    \centering
+
+    \resizebox{4in}{!}{%
+
+
+        \begin{tikzpicture}
+            \begin{axis}[
+                x tick label style={font=\small, rotate=20, anchor=east},
+                ylabel=Score,
+                xlabel=Technique,
+                symbolic x coords={few shot, instruct tuning, role prompting, role instruction, CoT},
+                xtick=data,
+                enlargelimits=0.15,
+                legend style={at={(0.5,-0.4)}, anchor=south, legend columns=-1},
+                ybar=6.7,
+                ymin=0.69,
+                ymax=0.88,
+                bar width=10pt,
+                nodes near coords
+            ]
+                \addplot coordinates {(few shot, 0.771) (instruct tuning, 0.727) (role prompting, 0.760) (role instruction, 0.743) (CoT, 0.758)};
+                \addplot coordinates {(few shot, 0.731) (instruct tuning, 0.712) (role prompting, 0.731) (role instruction, 0.688) (CoT, 0.724)};
+                \addplot coordinates {(few shot, 0.856) (instruct tuning, 0.862) (role prompting, 0.862) (role instruction, 0.854) (CoT, 0.87)};
+                \legend{mistral, llama3.1, google:gemma 27b}
+            \end{axis}
+        \end{tikzpicture}%
+    }
+
+    \caption{Mean average score for each engineering technique, calculated over a total of three test runs}
+    \label{fig:test-results}
+\end{figure}
+
+
+
