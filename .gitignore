@@ -518,3 +518,6 @@ bs_out.txt
 test.txt
 bruno_http_collection/test completion.bru
 *.docx
+
+## Compiled thesis PDF is published on purpose (built from redacted figures)
+!documentation/project_documentation/project_documentation.pdf
