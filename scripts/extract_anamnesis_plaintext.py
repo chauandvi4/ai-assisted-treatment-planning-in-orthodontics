@@ -96,7 +96,7 @@ def main():
     Main function to process the document
     """
     if len(sys.argv) < 2:
-        print("Usage: python extract_anamnesis_final.py <docx_file_path> [output_file_path]")
+        print("Usage: python scripts/extract_anamnesis_plaintext.py <docx_file_path> [output_file_path]")
         sys.exit(1)
     
     docx_path = sys.argv[1]

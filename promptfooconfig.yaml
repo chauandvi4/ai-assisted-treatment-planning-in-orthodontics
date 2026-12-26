@@ -20,11 +20,11 @@ providers:
   - id: litellm:stackit_gemma-3-27b
     config:
       apiBaseUrl: https://llm.hiqs.de
-  - id: 'file://provider.py'
+  - id: 'file://evaluation/hhn_provider.py'
     label: 'HHN - mistral:latest'
     config:
       model: "mistral:latest"
-  - id: 'file://provider.py'
+  - id: 'file://evaluation/hhn_provider.py'
     label: 'HHN - llama3:latest'
     config:
       model: "llama3:latest"
@@ -41,4 +41,4 @@ defaultTest:
         config:
           apiBaseUrl: https://llm.hiqs.de/v1/
 
-tests: file://test_generator.py:generate_tests
+tests: file://evaluation/test_generator.py:generate_tests

@@ -3,6 +3,12 @@ import os
 import csv
 import json
 
+# promptfoo exports live in <project root>/results/{csv,json}; output.csv is written to results/.
+RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
+CSV_DIR = os.path.join(RESULTS_DIR, 'csv')
+JSON_DIR = os.path.join(RESULTS_DIR, 'json')
+OUTPUT_CSV = os.path.join(RESULTS_DIR, 'output.csv')
+
 
 def clean_content(content):
     for prefix in ('[PASS]', '[FAIL]'):
@@ -16,9 +22,9 @@ def extract_from_csv():
     # Ergebnis wird hier gesammelt
     output_rows = []
     # Alle CSV-Dateien im aktuellen Verzeichnis durchgehen
-    for filename in os.listdir('./csv'):
+    for filename in os.listdir(CSV_DIR):
         if filename.endswith('.csv'):
-            with open(filename, 'r', newline='', encoding='utf-8') as csvfile:
+            with open(os.path.join(CSV_DIR, filename), 'r', newline='', encoding='utf-8') as csvfile:
                 reader = csv.DictReader(csvfile, delimiter=',')
                 included_cols = [
                     col for col in reader.fieldnames
@@ -36,7 +42,7 @@ def extract_from_csv():
                             'problemlist': cleaned
                         })
     # Ergebnis in output.csv schreiben
-    with open('output.csv', 'w', newline='', encoding='utf-8') as outfile:
+    with open(OUTPUT_CSV, 'w', newline='', encoding='utf-8') as outfile:
         fieldnames = ['fileId', 'generationInformation', 'status', 'problemlist']
         writer = csv.DictWriter(outfile, fieldnames=fieldnames)
         writer.writeheader()
@@ -46,9 +52,9 @@ def extract_from_csv():
 def extract_from_json():
     output_rows = []
 
-    for filename in os.listdir('./json'):
+    for filename in os.listdir(JSON_DIR):
         if filename.endswith('.json'):
-            filepath = os.path.join('./json', filename)
+            filepath = os.path.join(JSON_DIR, filename)
             with open(filepath, 'r', encoding='utf-8') as f:
                 try:
                     json_file = json.load(f)
@@ -97,7 +103,7 @@ def extract_from_json():
                 except Exception as e:
                     print(f"Anderer Fehler bei {filename}: {e}")
 
-    with open('output.csv', 'w', newline='', encoding='utf-8') as outfile:
+    with open(OUTPUT_CSV, 'w', newline='', encoding='utf-8') as outfile:
         fieldnames = ['provider', 'type', 'score', 'problemList', 'expectedProblemlist']
         writer = csv.DictWriter(outfile, fieldnames=fieldnames)
         writer.writeheader()

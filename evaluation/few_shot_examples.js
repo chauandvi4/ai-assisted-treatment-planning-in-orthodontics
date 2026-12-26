@@ -5,8 +5,10 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const anamnesisDir = path.join(__dirname, 'extracted_anamnesis_markdown');
-const problemsListDir = path.join(__dirname, 'extracted_problems_list');
+// Few-shot pairs: data/few_shot/anamnesis/<name>.md is paired with data/few_shot/problem_lists/<name>.md
+const fewShotDir = path.join(__dirname, '..', 'data', 'few_shot');
+const anamnesisDir = path.join(fewShotDir, 'anamnesis');
+const problemsListDir = path.join(fewShotDir, 'problem_lists');
 
 function getMarkdownFiles(dir) {
   return fs.readdirSync(dir).filter(file => file.endsWith('.md'));
