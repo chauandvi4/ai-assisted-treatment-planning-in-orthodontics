@@ -503,3 +503,18 @@ TSWLatexianTemp*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+## Patient data — never commit (real clinical records, privacy-protected)
+test_data/
+case_presentation/
+Extracted_anamnesis_plaintext/
+Extracted_anamnesis_markdown/
+data/extracted_anamnesis_markdown/
+data/extracted_problems_list/
+results/csv/
+results/json/
+results/output.csv
+results/eval-*
+bs_out.txt
+test.txt
+bruno_http_collection/test completion.bru
+*.docx
